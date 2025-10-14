@@ -1,9 +1,9 @@
 // Dub Analytics Integration for Comet Quest MVP
 class DubIntegration {
     constructor() {
-        this.dubAPIKey = 'dub_test_key'; // Replace with actual Dub API key
+        this.dubAPIKey = 'dub_BB6x9L0DYiHFdJs8ggIRELEt'; // Real Dub API key
         this.projectSlug = 'comet-quest';
-        this.baseURL = 'https://comet-quest-mvp.github.io';
+        this.baseURL = 'https://gzeu.github.io/comet-quest-mvp'; // Fixed base URL
         this.referralCount = parseInt(localStorage.getItem('referralCount') || '0');
         
         this.init();
@@ -60,10 +60,15 @@ class DubIntegration {
             
             if (response.ok) {
                 const data = await response.json();
+                console.log('✅ Dub link created:', data);
                 return data.shortLink;
+            } else {
+                const errorData = await response.json();
+                console.error('❌ Dub API error:', errorData);
+                throw new Error(`Dub API error: ${response.status}`);
             }
         } catch (error) {
-            console.log('Using fallback referral link:', error);
+            console.log('⚠️ Using fallback referral link:', error.message);
         }
         
         // Fallback to direct link with referral code
@@ -72,6 +77,8 @@ class DubIntegration {
     
     // Generate LinkedIn invitation
     async generateLinkedInInvite() {
+        this.showNotification('🔗 Creating your referral link...', 'info');
+        
         const referralLink = await this.generateReferralLink();
         
         // LinkedIn sharing parameters
@@ -291,11 +298,44 @@ class DubIntegration {
             totalScore: parseInt(document.getElementById('playerScore').textContent) + (this.referralCount * 50)
         };
     }
+
+    // Test API connection
+    async testAPIConnection() {
+        try {
+            const response = await fetch('https://api.dub.co/workspaces', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${this.dubAPIKey}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('✅ Dub API connection successful:', data);
+                this.showNotification('✅ Dub API connected successfully!', 'success');
+                return true;
+            } else {
+                console.error('❌ Dub API connection failed:', response.status);
+                this.showNotification('❌ Dub API connection failed', 'error');
+                return false;
+            }
+        } catch (error) {
+            console.error('❌ API test error:', error);
+            this.showNotification('❌ API connection error', 'error');
+            return false;
+        }
+    }
 }
 
 // Initialize Dub integration when page loads
 window.addEventListener('load', () => {
     window.dubIntegration = new DubIntegration();
+    
+    // Test API connection on load (for debugging)
+    setTimeout(() => {
+        window.dubIntegration.testAPIConnection();
+    }, 2000);
 });
 
 // Export for potential external use
