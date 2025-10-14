@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO & Professional Meta -->
-    <title>Comet Quest - Interactive Space Adventure | Perplexity AI</title>
-    <meta name="description" content="Navigate the Comet spacecraft through 5 challenging levels! Collect comets and destroy asteroids in this interactive space adventure powered by Perplexity AI.">
-    <meta name="keywords" content="Comet Browser, Perplexity AI, AI Search, Space Game, Interactive Adventure, Asteroids, Comets">
+    <title>🚀 Comet Quest | Invitație Exclusivă Perplexity AI Browser</title>
+    <meta name="description" content="Experimentează viitorul căutării AI cu Comet Browser de la Perplexity! Joacă aventura spațială interactivă și obține acces premium la cel mai avansat browser AI.">
+    <meta name="keywords" content="Comet Browser, Perplexity AI, AI Search, Space Game, Interactive Adventure, Asteroids, Comets, Invitație Exclusivă">
     <meta name="author" content="George Pricop - Perplexity AI Community">
     
     <!-- Open Graph for Perfect LinkedIn Preview -->
-    <meta property="og:title" content="🚀 Comet Quest - Interactive Space Adventure by Perplexity AI">
-    <meta property="og:description" content="Navigate through 5 challenging levels! Collect comets, destroy asteroids, and experience the power of AI in this revolutionary space adventure game.">
+    <meta property="og:title" content="🚀 Comet Quest - Invitație Exclusivă la Viitorul Căutării AI">
+    <meta property="og:description" content="Descoperă puterea Comet Browser prin această aventură spațială captivantă! Obține acces privilegiat la cel mai avansat browser AI de la Perplexity.">
     <meta property="og:image" content="https://pplx-res.cloudinary.com/image/upload/comet_invites/hLHW3RFmhezpdOqJNYQNs_7278c1c0e5b84ccaa65d202af483cfa8_ftzcbr.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -22,8 +22,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="🚀 Comet Quest - Interactive Space Adventure">
-    <meta name="twitter:description" content="Navigate through 5 challenging levels! Collect comets and destroy asteroids in this revolutionary AI-powered space game.">
+    <meta name="twitter:title" content="🚀 Comet Quest - Invitație Exclusivă Perplexity AI">
+    <meta name="twitter:description" content="Experimentează viitorul căutării AI prin această aventură spațială captivantă! Acces premium la Comet Browser.">
     <meta name="twitter:image" content="https://pplx-res.cloudinary.com/image/upload/comet_invites/hLHW3RFmhezpdOqJNYQNs_7278c1c0e5b84ccaa65d202af483cfa8_ftzcbr.png">
     
     <!-- Professional Favicon -->
@@ -32,285 +32,674 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Premium Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-animation">
+            <div class="comet-loader"></div>
+            <h2 class="loading-title">🚀 Pregătirea Misiunii Comet</h2>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <p class="loading-text">Se încarcă experiența Perplexity AI...</p>
+        </div>
+    </div>
+
     <div id="game-container">
-        <!-- Professional Header -->
-        <header class="professional-header">
-            <div class="header-content">
-                <div class="logo-section">
-                    <h1 class="main-title">
-                        <span class="title-icon">🚀</span>
-                        Comet Quest
-                        <span class="title-badge">by Perplexity AI</span>
-                    </h1>
-                    <p class="subtitle">Revolutionary AI-Powered Space Adventure</p>
+        <!-- Premium Hero Section -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🌟</span>
+                    <span class="badge-text">INVITAȚIE EXCLUSIVĂ</span>
                 </div>
                 
-                <div class="invitation-showcase">
-                    <div class="invitation-wrapper">
-                        <div class="invitation-image-container">
-                            <img src="https://pplx-res.cloudinary.com/image/upload/comet_invites/hLHW3RFmhezpdOqJNYQNs_7278c1c0e5b84ccaa65d202af483cfa8_ftzcbr.png" 
-                                 alt="Comet Quest Space Adventure" 
-                                 class="invitation-image"
-                                 loading="eager">
-                            <div class="invitation-glow"></div>
-                        </div>
-                        
-                        <div class="invitation-details">
-                            <div class="invitation-header">
-                                <h2 class="invitation-title">🎯 Space Combat Adventure</h2>
-                                <p class="invitation-subtitle">Navigate through 5 challenging levels</p>
-                            </div>
-                            
-                            <div class="benefits-list">
-                                <div class="benefit">
-                                    <span class="benefit-icon">☄️</span>
-                                    <span>Collect cosmic comets</span>
-                                </div>
-                                <div class="benefit">
-                                    <span class="benefit-icon">🪨</span>
-                                    <span>Destroy dangerous asteroids</span>
-                                </div>
-                                <div class="benefit">
-                                    <span class="benefit-icon">🎮</span>
-                                    <span>Mouse & keyboard controls</span>
-                                </div>
-                            </div>
-                            
-                            <div class="cta-buttons">
-                                <a href="https://dub.sh/gXANUT1" target="_blank" class="btn-access">
-                                    🚀 Launch Comet Browser
-                                </a>
-                                <button id="shareBtn" class="btn-share">
-                                    📱 Share Space Adventure
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                <h1 class="hero-title">
+                    <span class="title-icon">🚀</span>
+                    Comet Quest
+                    <span class="title-gradient">Adventure</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Experimentează <strong>Viitorul Căutării AI</strong> cu Comet Browser
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="https://dub.sh/gXANUT1" target="_blank" class="btn-hero-primary" onclick="trackInvitationClick()">
+                        🌟 Obține Acces Premium
+                        <span class="btn-shine"></span>
+                    </a>
+                    <button id="playGameBtn" class="btn-hero-secondary">
+                        🎮 Joacă Aventura
+                    </button>
                 </div>
             </div>
         </header>
 
-        <!-- Interactive Game Section -->
-        <section class="game-section">
-            <div class="game-header-info">
-                <h2 class="section-title">🎮 Interactive Space Combat Mission</h2>
-                <p class="section-subtitle">Navigate the Comet spacecraft through 5 challenging levels! Collect ☄️ comets and destroy 🪨 asteroids while dodging threats. Survive with strategy and skill through increasingly difficult space sectors.</p>
-            </div>
-            
-            <div class="game-container">
-                <div class="game-interface">
-                    <div class="game-stats-bar">
-                        <div class="stat-item">
-                            <span class="stat-icon">⭐</span>
-                            <span class="stat-label">Score</span>
-                            <span class="stat-number" id="playerScore">0</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon">🎯</span>
-                            <span class="stat-label">Level</span>
-                            <span class="stat-number" id="currentLevel">1</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon">❤️</span>
-                            <span class="stat-label">Lives</span>
-                            <span class="stat-number" id="playerLives">3</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon">🛡️</span>
-                            <span class="stat-label">Health</span>
-                            <div class="health-bar">
-                                <div class="health-fill" id="healthFill" style="width: 100%"></div>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon">🌐</span>
-                            <span class="stat-label">Shares</span>
-                            <span class="stat-number" id="referralCount">0</span>
+        <!-- Comet Browser Invitation Spotlight -->
+        <section class="comet-invitation-spotlight">
+            <div class="invitation-premium-card">
+                <div class="premium-badge">🌟 ACCES EXCLUSIV</div>
+                
+                <h2 class="invitation-main-title">
+                    🚀 Obține Invitația Ta Comet Browser
+                </h2>
+                
+                <div class="invitation-visual-showcase">
+                    <div class="invitation-image-frame">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/comet_invites/hLHW3RFmhezpdOqJNYQNs_7278c1c0e5b84ccaa65d202af483cfa8_ftzcbr.png" 
+                             alt="Comet Browser - Viitorul Căutării AI" 
+                             class="invitation-hero-image"
+                             loading="eager">
+                        <div class="image-glow-effect"></div>
+                    </div>
+                </div>
+                
+                <div class="invitation-benefits-enhanced">
+                    <div class="benefit-premium">
+                        <span class="benefit-icon-large">🚀</span>
+                        <div class="benefit-content">
+                            <h4>Early Access Comet Browser</h4>
+                            <p>Fii printre primii care experimentează browsing-ul AI-powered</p>
                         </div>
                     </div>
                     
-                    <div class="canvas-container">
+                    <div class="benefit-premium">
+                        <span class="benefit-icon-large">🧠</span>
+                        <div class="benefit-content">
+                            <h4>Integrare Perplexity AI</h4>
+                            <p>Căutări revoluționare și capabilități de research avansate</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-premium">
+                        <span class="benefit-icon-large">⚡</span>
+                        <div class="benefit-content">
+                            <h4>Funcții Beta Exclusive</h4>
+                            <p>Acces la feature-uri beta și suport prioritar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="invitation-cta-section">
+                    <a href="https://dub.sh/gXANUT1" target="_blank" 
+                       class="btn-get-invitation"
+                       onclick="trackInvitationClaim()">
+                        🎯 Revendică Invitația Comet Browser
+                        <span class="btn-subtitle">Alătură-te Revoluției AI</span>
+                    </a>
+                    
+                    <button id="shareInvitationBtn" class="btn-share-invitation">
+                        📱 Împартășește Experiența
+                    </button>
+                    
+                    <p class="invitation-note">
+                        🔐 Acces exclusiv pentru perioada limitată • Fără listă de așteptare
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Game Section -->
+        <section class="game-section" id="gameSection">
+            <div class="game-header-enhanced">
+                <h2 class="section-title">🎮 Misiunea Spațială Interactivă</h2>
+                <p class="section-description">
+                    Navighează prin <strong>5 sectoare spațiale</strong> cu dificultate crescândă. 
+                    Colectează ☄️ <strong>comete energetice</strong> și elimină 🪨 <strong>asteroizi periculoși</strong> 
+                    pentru a demonstra abilitățile de pilot spațial!
+                </p>
+            </div>
+            
+            <div class="game-container-enhanced">
+                <div class="game-dashboard">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Scor Total</span>
+                                <span class="stat-value" id="playerScore">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Sector</span>
+                                <span class="stat-value" id="currentLevel">1/5</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Vieți</span>
+                                <span class="stat-value" id="playerLives">3</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-card-wide">
+                            <div class="stat-icon">🛡️</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Sănătate Navă</span>
+                                <div class="health-indicator">
+                                    <div class="health-bar-enhanced">
+                                        <div class="health-fill-enhanced" id="healthFill" style="width: 100%"></div>
+                                        <div class="health-sparkle"></div>
+                                    </div>
+                                    <span class="health-percentage" id="healthPercentage">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📱</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Invitații</span>
+                                <span class="stat-value" id="shareCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-viewport">
                         <canvas id="gameCanvas" width="900" height="500"></canvas>
                         
-                        <!-- Game Overlays -->
-                        <div id="gameOverScreen" class="game-overlay">
-                            <div class="overlay-content">
-                                <h2>🌌 Mission Complete!</h2>
-                                <div class="final-stats">
-                                    <p>🎯 Level Reached: <span id="finalLevel">1</span></p>
-                                    <p>⭐ Final Score: <span id="finalScore">0</span></p>
-                                    <p>☄️ Comets Collected: <span id="cometsCollected">0</span></p>
-                                    <p>🪨 Asteroids Destroyed: <span id="asteroidsDestroyed">0</span></p>
+                        <!-- Enhanced Game Overlays -->
+                        <div id="gameOverScreen" class="game-overlay game-overlay-enhanced" style="display: none;">
+                            <div class="overlay-content-enhanced">
+                                <div class="overlay-header">
+                                    <div class="overlay-icon">🌌</div>
+                                    <h2>Misiune Finalizată!</h2>
                                 </div>
-                                <button onclick="restartGame()" class="cta-button">
-                                    🚀 Launch New Mission
-                                </button>
+                                
+                                <div class="mission-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-icon-small">🎯</span>
+                                        <span class="stat-name">Sector Atins:</span>
+                                        <span class="stat-number" id="finalLevel">1</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-icon-small">⭐</span>
+                                        <span class="stat-name">Scor Final:</span>
+                                        <span class="stat-number" id="finalScore">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-icon-small">☄️</span>
+                                        <span class="stat-name">Comete Colectate:</span>
+                                        <span class="stat-number" id="cometsCollected">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-icon-small">🪨</span>
+                                        <span class="stat-name">Asteroizi Eliminați:</span>
+                                        <span class="stat-number" id="asteroidsDestroyed">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="overlay-actions">
+                                    <button onclick="restartGame()" class="btn-overlay-primary">
+                                        🚀 Nouă Misiune
+                                    </button>
+                                    <button id="shareResultBtn" class="btn-overlay-secondary">
+                                        📱 Împartășește Rezultatul
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        <div id="pauseScreen" class="game-overlay">
-                            <div class="overlay-content">
-                                <h2>⏸️ Mission Paused</h2>
-                                <div class="pause-stats">
-                                    <p>Current Level: <span id="pauseLevel">1</span></p>
-                                    <p>Score: <span id="pauseScore">0</span></p>
-                                    <p>Lives Remaining: <span id="pauseLives">3</span></p>
+                        <div id="pauseScreen" class="game-overlay game-overlay-enhanced" style="display: none;">
+                            <div class="overlay-content-enhanced">
+                                <div class="overlay-header">
+                                    <div class="overlay-icon">⏸️</div>
+                                    <h2>Misiune Întreruptă</h2>
                                 </div>
-                                <button onclick="resumeGame()" class="cta-button">
-                                    ▶️ Resume Mission
-                                </button>
-                                <button onclick="restartGame()" class="secondary-button">
-                                    🔄 Restart Game
-                                </button>
+                                
+                                <div class="mission-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-name">Sector Curent:</span>
+                                        <span class="stat-number" id="pauseLevel">1</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-name">Scor:</span>
+                                        <span class="stat-number" id="pauseScore">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-name">Vieți Rămase:</span>
+                                        <span class="stat-number" id="pauseLives">3</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="overlay-actions">
+                                    <button onclick="resumeGame()" class="btn-overlay-primary">
+                                        ▶️ Continuă Misiunea
+                                    </button>
+                                    <button onclick="restartGame()" class="btn-overlay-secondary">
+                                        🔄 Restart Misiune
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         
-                        <div class="game-overlay">
-                            <div class="controls-hint" id="controlsHint">
-                                <p>🎮 <strong>Mission Controls:</strong></p>
-                                <p>🖱️ <kbd>Mouse</kbd> Move & Click to shoot</p>
-                                <p>⌨️ <kbd>WASD</kbd> or <kbd>↑↓←→</kbd> Alternative movement</p>
-                                <p><kbd>Space</kbd> Alternative shooting • <kbd>P</kbd> Pause</p>
-                                <p>🎯 <strong>Objective:</strong> Collect ☄️ comets, destroy 🪨 asteroids!</p>
+                        <div class="controls-guide">
+                            <div class="guide-header">
+                                <span class="guide-icon">🎮</span>
+                                <strong>Controluri Misiune:</strong>
+                            </div>
+                            <div class="controls-grid">
+                                <div class="control-item">
+                                    <kbd>🖱️ Mouse</kbd>
+                                    <span>Mișcare + Click = Foc</span>
+                                </div>
+                                <div class="control-item">
+                                    <kbd>WASD</kbd>
+                                    <span>Mișcare alternativă</span>
+                                </div>
+                                <div class="control-item">
+                                    <kbd>Spațiu</kbd>
+                                    <span>Foc alternativ</span>
+                                </div>
+                                <div class="control-item">
+                                    <kbd>P</kbd>
+                                    <span>Pauză</span>
+                                </div>
+                            </div>
+                            <div class="guide-objective">
+                                🎯 <strong>Obiectiv:</strong> Colectează ☄️ comete, elimină 🪨 asteroizi, supraviețuiește!
                             </div>
                         </div>
                     </div>
                     
-                    <div class="game-controls-panel">
-                        <button id="playBtn" class="btn-game-primary">🚀 Begin Space Mission</button>
-                        <div class="game-mode-info">
-                            <p>🎯 <strong>Mission:</strong> Navigate through 5 challenging levels! Collect ☄️ comets and destroy 🪨 asteroids while dodging threats. Survive with strategy and skill through increasingly difficult space sectors.</p>
+                    <div class="game-controls">
+                        <button id="playBtn" class="btn-game-start">
+                            🚀 Lansează Misiunea Spațială
+                            <span class="btn-pulse"></span>
+                        </button>
+                        
+                        <div class="mission-briefing">
+                            <h4>📋 Briefing Misiune:</h4>
+                            <p>Navighează prin <strong>5 sectoare cosmice</strong> cu dificultate crescândă. Fiecare sector conține <strong>comete energetice</strong> valoroase și <strong>asteroizi periculoși</strong>. Demonstrează-ți abilitățile de pilot pentru a câștiga acces la Comet Browser!</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section class="about-section">
-            <div class="section-content">
-                <h2 class="section-title">🌟 Why Comet Browser & Perplexity AI?</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon-large">🔬</div>
-                        <h3>Advanced AI Research</h3>
-                        <p>Powered by Perplexity's cutting-edge language models for deeper, more accurate information discovery and intelligent search capabilities</p>
+        <!-- Premium Benefits Section -->
+        <section class="benefits-section">
+            <div class="benefits-header">
+                <h2 class="section-title">🌟 De Ce Comet Browser Este Revoluționar?</h2>
+                <p class="section-description">
+                    Experimentează cea mai avansată tehnologie de căutare AI, 
+                    dezvoltată de echipa Perplexity pentru a redefini modul în care interacționezi cu informația.
+                </p>
+            </div>
+            
+            <div class="premium-features">
+                <div class="feature-premium">
+                    <div class="feature-visual">
+                        <div class="feature-icon-premium">🧠</div>
+                        <div class="feature-glow"></div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon-large">⚡</div>
-                        <h3>Lightning Performance</h3>
-                        <p>Instant results with context-aware suggestions that anticipate your information needs and deliver precise answers</p>
+                    <div class="feature-content">
+                        <h3>Inteligență Artificială Avansată</h3>
+                        <p>Modele de limbaj de ultimă generație care înțeleg contextul și oferă răspunsuri precise cu surse verificate și analiză multi-dimensională.</p>
+                        <ul class="feature-benefits">
+                            <li>✨ Răspunsuri contextuale inteligente</li>
+                            <li>📚 Surse multiple verificate automat</li>
+                            <li>🔍 Analiză semantică avansată</li>
+                        </ul>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon-large">🎯</div>
-                        <h3>Precision Gaming</h3>
-                        <p>Experience smooth mouse controls, progressive difficulty, and strategic gameplay in this space adventure</p>
+                </div>
+                
+                <div class="feature-premium">
+                    <div class="feature-visual">
+                        <div class="feature-icon-premium">⚡</div>
+                        <div class="feature-glow"></div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon-large">🌐</div>
-                        <h3>Universal Access</h3>
-                        <p>Seamless integration across devices with synchronized experience and responsive design for all screen sizes</p>
+                    <div class="feature-content">
+                        <h3>Performanță Lightning-Fast</h3>
+                        <p>Rezultate instantanee cu predicții inteligente ale căutărilor tale. Interfața optimizată pentru productivitate maximă și experiență fluidă.</p>
+                        <ul class="feature-benefits">
+                            <li>🚀 Căutări cu latență sub 100ms</li>
+                            <li>🔮 Predicții inteligente de query</li>
+                            <li>⚡ Cache adaptat pentru utilizator</li>
+                        </ul>
                     </div>
+                </div>
+                
+                <div class="feature-premium">
+                    <div class="feature-visual">
+                        <div class="feature-icon-premium">🎯</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Precizie și Relevanță</h3>
+                        <p>Algoritmi de ranking revoluționari care filtrează zgomotul și prezintă exact informația de care ai nevoie, când ai nevoie.</p>
+                        <ul class="feature-benefits">
+                            <li>🎯 Relevanță 95%+ pentru query-uri</li>
+                            <li>🛡️ Filtrare anti-spam avansată</li>
+                            <li>📊 Scoring multifactorial de calitate</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-premium">
+                    <div class="feature-visual">
+                        <div class="feature-icon-premium">🌐</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Experiență Universală</h3>
+                        <p>Sincronizare perfectă pe toate dispozitivele cu interfață adaptivă și personalizare avansată pentru fluxul tău de lucru.</p>
+                        <ul class="feature-benefits">
+                            <li>🔄 Sync cloud în timp real</li>
+                            <li>📱 Design responsive premium</li>
+                            <li>⚙️ Personalizare granulară</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action Premium -->
+            <div class="premium-cta">
+                <div class="cta-content">
+                    <h3>🚀 Gata să Experiezi Viitorul?</h3>
+                    <p>Alătură-te comunității de early adopters și obține acces prioritar la Comet Browser</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="https://dub.sh/gXANUT1" target="_blank" class="btn-premium-access" onclick="trackPremiumAccess()">
+                        🌟 Acces Premium Instant
+                        <span class="btn-premium-shine"></span>
+                    </a>
+                    <button id="shareExperienceBtn" class="btn-premium-share">
+                        📱 Împartășește Experiența
+                    </button>
                 </div>
             </div>
         </section>
 
         <!-- Professional Footer -->
-        <footer class="professional-footer">
-            <div class="footer-grid">
+        <footer class="footer-premium">
+            <div class="footer-content">
                 <div class="footer-main">
-                    <h3 class="footer-title">🚀 Comet Quest Experience</h3>
-                    <p class="footer-description">
-                        This interactive space adventure showcases the innovation and technology behind Comet Browser by Perplexity AI. 
-                        Experience revolutionary AI-powered search capabilities through engaging gameplay and discover the future of information.
-                    </p>
-                    <div class="footer-badge">
-                        <span class="badge-text">Powered by Perplexity AI</span>
+                    <div class="footer-brand">
+                        <h3 class="footer-title">🚀 Comet Quest Experience</h3>
+                        <p class="footer-description">
+                            O demonstrație interactivă a inovației și tehnologiei din spatele Comet Browser. 
+                            Descoperă puterea căutării AI prin gameplay captivant și experiență premium.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-badge-container">
+                        <div class="footer-badge">
+                            <span class="badge-icon">⚡</span>
+                            <span class="badge-text">Powered by Perplexity AI</span>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="footer-links">
-                    <h4 class="footer-subtitle">🔗 Quick Access</h4>
-                    <div class="links-list">
-                        <a href="https://dub.sh/gXANUT1" target="_blank" class="footer-link primary">
-                            🌟 Access Comet Browser
-                        </a>
-                        <a href="https://pplx.ai/pricopgeor41608" target="_blank" class="footer-link">
-                            👤 George's Profile
-                        </a>
-                        <a href="https://perplexity.ai" target="_blank" class="footer-link">
-                            🏢 Perplexity AI
-                        </a>
-                        <a href="https://github.com/Gzeu/comet-quest-mvp" target="_blank" class="footer-link">
-                            💻 Open Source
-                        </a>
+                <div class="footer-links-section">
+                    <div class="links-category">
+                        <h4 class="links-title">🔗 Acces Direct</h4>
+                        <div class="links-list">
+                            <a href="https://dub.sh/gXANUT1" target="_blank" class="footer-link primary" onclick="trackFooterAccess()">
+                                🌟 Comet Browser Premium
+                            </a>
+                            <a href="https://pplx.ai/pricopgeor41608" target="_blank" class="footer-link">
+                                👤 Profil George Pricop
+                            </a>
+                            <a href="https://perplexity.ai" target="_blank" class="footer-link">
+                                🏢 Perplexity AI Platform
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="links-category">
+                        <h4 class="links-title">💻 Dezvoltare</h4>
+                        <div class="links-list">
+                            <a href="https://github.com/Gzeu/comet-quest-mvp" target="_blank" class="footer-link">
+                                📂 Repository GitHub
+                            </a>
+                            <a href="https://gzeu.github.io/comet-quest-mvp" target="_blank" class="footer-link">
+                                🌐 Live Demo
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p class="copyright">
-                    © 2025 Comet Quest Experience • Created for <strong>Perplexity AI Community</strong> 
-                    • <a href="https://dub.sh/gXANUT1" target="_blank">Powered by Comet Browser</a>
-                </p>
+                <div class="footer-credits">
+                    <p class="copyright">
+                        © 2025 <strong>Comet Quest Experience</strong> • 
+                        Creat pentru <strong>Perplexity AI Community</strong> • 
+                        <a href="https://dub.sh/gXANUT1" target="_blank" onclick="trackFooterPowered()">Powered by Comet Browser</a>
+                    </p>
+                </div>
+                
+                <div class="footer-social">
+                    <button id="shareFooterBtn" class="social-share-btn">
+                        📱 Împartășește
+                    </button>
+                </div>
             </div>
         </footer>
     </div>
 
+    <!-- Enhanced Scripts -->
     <script src="game.js"></script>
-    <script src="dub-integration.js"></script>
     
     <script>
-        // Game state sync functions
-        function updateHTMLStats(gameState) {
-            if (gameState) {
-                document.getElementById('currentLevel').textContent = gameState.level || 1;
-                document.getElementById('playerLives').textContent = gameState.lives || 3;
-                document.getElementById('playerScore').textContent = gameState.score || 0;
+        // Local Analytics & Tracking System (替代 Dub API)
+        class LocalTracking {
+            constructor() {
+                this.shares = parseInt(localStorage.getItem('shareCount') || '0');
+                this.visits = parseInt(localStorage.getItem('visitCount') || '0');
+                this.invitations = parseInt(localStorage.getItem('invitationClicks') || '0');
                 
-                // Health bar animation
+                this.incrementVisit();
+                this.updateUI();
+            }
+            
+            incrementVisit() {
+                this.visits++;
+                localStorage.setItem('visitCount', this.visits.toString());
+            }
+            
+            trackShare(platform = 'linkedin', gameScore = null) {
+                this.shares++;
+                localStorage.setItem('shareCount', this.shares.toString());
+                this.updateUI();
+                
+                const message = gameScore ? 
+                    `🎉 Rezultat partajat: ${gameScore.toLocaleString()} puncte!` : 
+                    '✨ Experiența a fost partajată cu succes!';
+                
+                this.showNotification(message, 'success');
+            }
+            
+            trackInvitation() {
+                this.invitations++;
+                localStorage.setItem('invitationClicks', this.invitations.toString());
+                this.showNotification('🚀 Redirecționare către Comet Browser...', 'info');
+            }
+            
+            updateUI() {
+                const shareCountEl = document.getElementById('shareCount');
+                if (shareCountEl) {
+                    shareCountEl.textContent = this.shares;
+                }
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `local-notification local-${type}`;
+                
+                const icons = {
+                    success: '🎉',
+                    info: '💡',
+                    warning: '⚠️',
+                    error: '❌'
+                };
+                
+                const colors = {
+                    success: 'linear-gradient(135deg, #059669, #10b981)',
+                    info: 'linear-gradient(135deg, #1e40af, #3b82f6)',
+                    warning: 'linear-gradient(135deg, #d97706, #f59e0b)',
+                    error: 'linear-gradient(135deg, #dc2626, #ef4444)'
+                };
+                
+                notification.innerHTML = `
+                    <div class="notification-content-local">
+                        <div class="notification-icon-local">${icons[type] || '💡'}</div>
+                        <div class="notification-text-local">
+                            <div class="notification-message-local">${message}</div>
+                        </div>
+                        <button class="notification-close-local" onclick="this.parentElement.parentElement.remove()">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                `;
+                
+                // Premium styling
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '24px',
+                    right: '24px',
+                    zIndex: '10000',
+                    background: colors[type] || colors.info,
+                    color: 'white',
+                    padding: '0',
+                    borderRadius: '16px',
+                    boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+                    transform: 'translateX(calc(100% + 24px))',
+                    transition: 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    maxWidth: '450px',
+                    minWidth: '320px',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                    backdropFilter: 'blur(20px)',
+                    fontFamily: 'Inter, sans-serif'
+                });
+                
+                document.body.appendChild(notification);
+                
+                // Smooth entrance
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Auto-remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(calc(100% + 24px))';
+                    setTimeout(() => notification.remove(), 500);
+                }, 6000);
+            }
+        }
+        
+        // Premium Loading Experience
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            // Simulate loading progress
+            let progress = 0;
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadingInterval);
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }, 800);
+                }
+                if (progressBar) progressBar.style.width = progress + '%';
+            }, 200);
+        });
+        
+        // Initialize tracking system
+        window.localTracking = new LocalTracking();
+        
+        // Tracking functions for various actions
+        function trackInvitationClick() {
+            window.localTracking.trackInvitation();
+        }
+        
+        function trackInvitationClaim() {
+            window.localTracking.trackInvitation();
+        }
+        
+        function trackPremiumAccess() {
+            window.localTracking.trackInvitation();
+        }
+        
+        function trackFooterAccess() {
+            window.localTracking.trackInvitation();
+        }
+        
+        function trackFooterPowered() {
+            window.localTracking.trackInvitation();
+        }
+        
+        // Enhanced Game Integration
+        function updateEnhancedStats(gameState) {
+            if (gameState) {
+                document.getElementById('currentLevel').textContent = `${gameState.level || 1}/5`;
+                document.getElementById('playerLives').textContent = gameState.lives || 3;
+                document.getElementById('playerScore').textContent = (gameState.score || 0).toLocaleString();
+                
+                // Enhanced health system
                 const healthPercent = ((gameState.health || 100) / 100) * 100;
                 const healthFill = document.getElementById('healthFill');
-                if (healthFill) {
+                const healthPercentage = document.getElementById('healthPercentage');
+                
+                if (healthFill && healthPercentage) {
                     healthFill.style.width = healthPercent + '%';
+                    healthPercentage.textContent = Math.round(healthPercent) + '%';
                     
-                    // Dynamic health bar color
-                    if (healthPercent > 60) {
-                        healthFill.style.background = 'linear-gradient(90deg, #44ff44, #88ff88)';
+                    // Dynamic health styling
+                    if (healthPercent > 70) {
+                        healthFill.className = 'health-fill-enhanced health-good';
                     } else if (healthPercent > 30) {
-                        healthFill.style.background = 'linear-gradient(90deg, #ffaa44, #ffcc44)';
+                        healthFill.className = 'health-fill-enhanced health-warning';
                     } else {
-                        healthFill.style.background = 'linear-gradient(90deg, #ff4444, #ff6666)';
+                        healthFill.className = 'health-fill-enhanced health-critical';
                     }
                 }
             }
         }
 
-        // Game Over screen
-        function showGameOver(gameState) {
+        // Enhanced Game Over
+        function showEnhancedGameOver(gameState) {
             if (gameState) {
                 document.getElementById('finalLevel').textContent = gameState.level || 1;
-                document.getElementById('finalScore').textContent = gameState.score || 0;
+                document.getElementById('finalScore').textContent = (gameState.score || 0).toLocaleString();
                 document.getElementById('cometsCollected').textContent = gameState.cometsCollected || 0;
                 document.getElementById('asteroidsDestroyed').textContent = gameState.asteroidsDestroyed || 0;
             }
             document.getElementById('gameOverScreen').style.display = 'flex';
+            
+            // Achievement notification for high scores
+            if (gameState && gameState.score > 500) {
+                window.localTracking?.showNotification('🏆 Pilot Expert! Scor exceptional!', 'success');
+            }
         }
 
-        // Pause screen
-        function showPauseScreen(gameState) {
+        // Enhanced Pause
+        function showEnhancedPause(gameState) {
             if (gameState) {
                 document.getElementById('pauseLevel').textContent = gameState.level || 1;
-                document.getElementById('pauseScore').textContent = gameState.score || 0;
+                document.getElementById('pauseScore').textContent = (gameState.score || 0).toLocaleString();
                 document.getElementById('pauseLives').textContent = gameState.lives || 3;
             }
             document.getElementById('pauseScreen').style.display = 'flex';
         }
 
-        // Game control functions
+        // Game Control Functions
         function restartGame() {
             document.getElementById('gameOverScreen').style.display = 'none';
             document.getElementById('pauseScreen').style.display = 'none';
@@ -326,146 +715,101 @@
             }
         }
 
-        // Professional LinkedIn Share with Pre-populated Content
-        document.getElementById('shareBtn').addEventListener('click', function() {
-            // Enhanced professional LinkedIn post for space adventure
-            const professionalPost = encodeURIComponent(`🚀 SPACE ADVENTURE: Comet Quest by Perplexity AI
+        // Premium LinkedIn Sharing
+        function createPremiumLinkedInPost(gameScore = null) {
+            const basePost = `🚀 EXPERIENȚĂ EXTRAORDINARĂ: Comet Quest by Perplexity AI
 
-I just experienced an incredible interactive space adventure that showcases the innovation behind Comet Browser!
+Am descoperit o aventură spațială captivantă care demonstrează inovația din spatele Comet Browser!
 
-🎮 What makes this special:
-→ Navigate through 5 challenging levels in space
-→ Collect cosmic comets and destroy dangerous asteroids  
-→ Smooth mouse controls with strategic gameplay
-→ Progressive difficulty that tests your piloting skills
-→ Powered by Perplexity AI's cutting-edge technology
+✨ Ce face această experiență specială:
+→ 5 nivele provocatoare în spațiul cosmic
+→ Gameplay fluid cu controale intuitive
+→ Grafică premium cu efecte vizuale impresionante
+→ Demonstrație live a tehnologiei Perplexity AI
+→ Acces exclusiv la viitorul căutării AI
 
-This isn't just a game - it's a demonstration of AI innovation and engaging user experience design.
+${gameScore ? `🎯 Rezultatul meu: ${gameScore.toLocaleString()} puncte în sectorul ${gameScore.level || 1}!\n` : ''}🎮 Aceasta nu este doar o experiență de gaming - este o fereastră către viitorul interacțiunii cu AI-ul.
 
-The future of AI-powered applications is interactive, intelligent, and incredibly fun!
+Comet Browser redefinește modul în care căutăm și procesăm informația, combinând inteligența artificială avansată cu design premium.
 
----
-Experience the adventure: https://gzeu.github.io/comet-quest-mvp
-
-#CometQuest #PerplexityAI #SpaceAdventure #GameDevelopment #AIInnovation #InteractiveExperience #TechDemo #ArtificialIntelligence`);
+#CometQuest #PerplexityAI #Innovation #AIBrowser #GameDev #TechDemo #ArtificialIntelligence #UserExperience`;
             
+            return encodeURIComponent(basePost);
+        }
+        
+        // Enhanced sharing events
+        function shareToLinkedIn(gameState = null) {
+            const post = createPremiumLinkedInPost(gameState);
             const currentURL = encodeURIComponent(window.location.href);
-            const linkedInURL = `https://www.linkedin.com/sharing/share-offsite/?url=${currentURL}&summary=${professionalPost}`;
+            const linkedInURL = `https://www.linkedin.com/sharing/share-offsite/?url=${currentURL}&summary=${post}`;
             
-            // Professional popup window
-            const popup = window.open(linkedInURL, 'linkedin-professional-share', 
-                'width=650,height=750,left=' + (screen.width/2-325) + ',top=' + (screen.height/2-375) + ',scrollbars=yes,resizable=yes,toolbar=no,menubar=no,status=no'
+            // Premium popup
+            const popup = window.open(linkedInURL, 'linkedin-premium-share', 
+                'width=700,height=800,left=' + (screen.width/2-350) + ',top=' + (screen.height/2-400) + ',scrollbars=yes,resizable=yes,toolbar=no,menubar=no,status=no'
             );
             
-            // Track share completion
+            // Track sharing completion
             const checkClosed = setInterval(() => {
                 if (popup.closed) {
                     clearInterval(checkClosed);
-                    const currentCount = parseInt(document.getElementById('referralCount').textContent);
-                    document.getElementById('referralCount').textContent = currentCount + 1;
-                    localStorage.setItem('referralCount', currentCount + 1);
-                    
-                    showProfessionalNotification('✨ Space adventure shared to your LinkedIn network!', 'success');
+                    window.localTracking?.trackShare('linkedin', gameState);
                 }
             }, 1000);
+        }
+        
+        // Event listeners for sharing buttons
+        document.getElementById('shareInvitationBtn')?.addEventListener('click', () => shareToLinkedIn());
+        document.getElementById('shareExperienceBtn')?.addEventListener('click', () => shareToLinkedIn());
+        document.getElementById('shareResultBtn')?.addEventListener('click', () => {
+            const gameState = window.cometGame || { score: 0, level: 1 };
+            shareToLinkedIn(gameState);
+        });
+        document.getElementById('shareFooterBtn')?.addEventListener('click', () => shareToLinkedIn());
+        
+        // Game integration
+        document.getElementById('playGameBtn')?.addEventListener('click', function() {
+            document.getElementById('gameSection').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
         });
         
-        // Enhanced notification system
-        function showProfessionalNotification(message, type = 'info') {
-            const notification = document.createElement('div');
-            notification.className = `pro-notification pro-${type}`;
-            
-            notification.innerHTML = `
-                <div class="notification-wrapper">
-                    <div class="notification-icon">${getNotificationIcon(type)}</div>
-                    <div class="notification-message">${message}</div>
-                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
-                </div>
-            `;
-            
-            Object.assign(notification.style, {
-                position: 'fixed',
-                top: '24px',
-                right: '24px',
-                background: getNotificationColor(type),
-                color: 'white',
-                padding: '0',
-                borderRadius: '16px',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
-                zIndex: '10000',
-                maxWidth: '420px',
-                transform: 'translateX(calc(100% + 24px))',
-                transition: 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
-                border: '1px solid rgba(255,255,255,0.2)',
-                backdropFilter: 'blur(20px)',
-                fontFamily: 'Inter, sans-serif'
-            });
-            
-            document.body.appendChild(notification);
-            
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide controls guide after delay
             setTimeout(() => {
-                notification.style.transform = 'translateX(0)';
-            }, 100);
-            
-            setTimeout(() => {
-                notification.style.transform = 'translateX(calc(100% + 24px))';
-                setTimeout(() => notification.remove(), 400);
-            }, 6000);
-        }
-        
-        function getNotificationIcon(type) {
-            const icons = {
-                success: '🎉',
-                info: '💡',
-                warning: '⚠️',
-                error: '❌'
-            };
-            return icons[type] || '💡';
-        }
-        
-        function getNotificationColor(type) {
-            const colors = {
-                success: 'linear-gradient(135deg, #059669, #10b981)',
-                info: 'linear-gradient(135deg, #1e40af, #3b82f6)',
-                warning: 'linear-gradient(135deg, #d97706, #f59e0b)',
-                error: 'linear-gradient(135deg, #dc2626, #ef4444)'
-            };
-            return colors[type] || colors.info;
-        }
-        
-        // Load saved data and initialize game
-        window.addEventListener('load', function() {
-            const savedCount = localStorage.getItem('referralCount') || '0';
-            document.getElementById('referralCount').textContent = savedCount;
-            
-            // Hide controls hint after 10 seconds
-            setTimeout(() => {
-                const hint = document.getElementById('controlsHint');
-                if (hint) {
-                    hint.style.opacity = '0';
-                    setTimeout(() => hint.style.display = 'none', 500);
+                const guide = document.querySelector('.controls-guide');
+                if (guide) {
+                    guide.style.opacity = '0.7';
+                    setTimeout(() => {
+                        guide.style.display = 'none';
+                    }, 15000);
                 }
-            }, 10000);
+            }, 12000);
             
-            // Set up game state sync when game is available
+            // Game state integration
             if (window.cometGame) {
-                // Override game methods to sync with HTML
                 const originalUpdate = window.cometGame.update;
                 window.cometGame.update = function() {
-                    originalUpdate.call(this);
-                    updateHTMLStats(this);
+                    originalUpdate?.call(this);
+                    updateEnhancedStats(this);
                 };
             }
         });
 
         // Keyboard shortcuts
         document.addEventListener('keydown', function(e) {
-            if (e.code === 'KeyP' && window.cometGame && window.cometGame.gameRunning) {
+            if (e.code === 'KeyP' && window.cometGame?.gameRunning) {
                 e.preventDefault();
                 window.cometGame.gameRunning = false;
-                showPauseScreen(window.cometGame);
+                showEnhancedPause(window.cometGame);
             }
         });
+        
+        // Export functions for game.js integration
+        window.showGameOver = showEnhancedGameOver;
+        window.showPauseScreen = showEnhancedPause;
+        window.updateGameStats = updateEnhancedStats;
     </script>
 </body>
 </html>
