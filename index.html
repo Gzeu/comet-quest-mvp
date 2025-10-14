@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comet Quest 🚀 - MVP Perplexity</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@dub/analytics@latest/dist/index.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <header class="game-header">
+            <h1>🚀 Comet Quest - Perplexity Navigator</h1>
+            <p>Devino pilotul browserului Comet și invită prieteni să exploreze galaxia informației!</p>
+        </header>
+
+        <div class="main-game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            
+            <div class="game-controls">
+                <button id="playBtn" class="btn-primary">🎮 Start Mission</button>
+                <button id="inviteBtn" class="btn-linkedin">💼 Invită pe LinkedIn</button>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="player-stats">
+                <h3>📊 Statistica ta</h3>
+                <p>Puncte: <span id="playerScore">0</span></p>
+                <p>Invitații: <span id="referralCount">0</span></p>
+                <p>Badge: <span id="playerBadge">Rookie Pilot</span></p>
+            </div>
+
+            <div class="leaderboard">
+                <h3>🏆 Top Comet Pilots</h3>
+                <div id="leaderboardList">
+                    <div class="leader-item">
+                        <span class="rank">#1</span>
+                        <span class="name">Cosmic Explorer</span>
+                        <span class="score">2,450</span>
+                    </div>
+                    <div class="leader-item">
+                        <span class="rank">#2</span>
+                        <span class="name">Galaxy Navigator</span>
+                        <span class="score">1,890</span>
+                    </div>
+                    <div class="leader-item">
+                        <span class="rank">#3</span>
+                        <span class="name">Star Searcher</span>
+                        <span class="score">1,420</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-embed">
+            <h3>🔗 Demo Referral Embed</h3>
+            <iframe src="https://acme.dub.sh/" width="100%" height="200" frameborder="0"></iframe>
+        </div>
+
+        <footer class="game-footer">
+            <p>🌌 Comet Quest MVP - Creat pentru Perplexity Community</p>
+            <p><a href="https://github.com/Gzeu/comet-quest-mvp" target="_blank">💻 Vezi codul pe GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="dub-integration.js"></script>
+</body>
+</html>
