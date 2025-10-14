@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Comet Browser - Demo Interactiv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0f1c 0%, #1e293b 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+        
+        .demo-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        
+        .browser-window {
+            background: #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+        }
+        
+        .browser-header {
+            background: #334155;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #475569;
+        }
+        
+        .browser-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .control-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .close { background: #ef4444; }
+        .minimize { background: #eab308; }
+        .maximize { background: #22c55e; }
+        
+        .address-bar {
+            flex: 1;
+            background: #475569;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+        
+        .address-bar:focus {
+            outline: 2px solid #3b82f6;
+            background: #1e293b;
+        }
+        
+        .browser-content {
+            background: #0f172a;
+            min-height: 500px;
+            padding: 30px;
+        }
+        
+        .search-interface {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .search-logo {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .search-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        
+        .search-subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 20px 24px;
+            font-size: 1.1rem;
+            border: 2px solid #334155;
+            border-radius: 50px;
+            background: #1e293b;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .search-suggestions {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        
+        .suggestion-chip {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border: 1px solid #475569;
+            padding: 12px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        
+        .suggestion-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+        
+        .ai-response {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-left: 4px solid #3b82f6;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .ai-response.show {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .response-meta {
+            flex: 1;
+        }
+        
+        .response-title {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        
+        .response-time {
+            color: #64748b;
+            font-size: 12px;
+        }
+        
+        .response-content {
+            line-height: 1.7;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .response-sources {
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+        }
+        
+        .sources-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .sources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .source-item {
+            background: #334155;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .source-item:hover {
+            border-color: #3b82f6;
+            background: #3b82f650;
+        }
+        
+        .source-title {
+            font-weight: 500;
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-bottom: 4px;
+        }
+        
+        .source-url {
+            font-size: 11px;
+            color: #64748b;
+        }
+        
+        .demo-features {
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .features-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: #3b82f6;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        
+        .feature-description {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 20px;
+            border: 1px solid #475569;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+        
+        .cta-description {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        .typing-animation {
+            display: inline-block;
+        }
+        
+        .typing-animation::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        .back-button:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-button">← Înapoi la Comet Quest</a>
+    
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">🚀 Comet Browser Demo</h1>
+            <p class="demo-subtitle">Experimentează viitorul căutării cu AI integrat</p>
+        </div>
+        
+        <div class="browser-window">
+            <div class="browser-header">
+                <div class="browser-controls">
+                    <div class="control-btn close"></div>
+                    <div class="control-btn minimize"></div>
+                    <div class="control-btn maximize"></div>
+                </div>
+                <input type="text" class="address-bar" value="comet://search" readonly>
+            </div>
+            
+            <div class="browser-content">
+                <div class="search-interface">
+                    <div class="search-header">
+                        <span class="search-logo">🌊</span>
+                        <h2 class="search-title">Comet Search</h2>
+                        <p class="search-subtitle">Căutarea conversațională cu AI</p>
+                    </div>
+                    
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" 
+                               placeholder="Întreabă orice... Comet îți răspunde inteligent">
+                    </div>
+                    
+                    <div class="search-suggestions">
+                        <div class="suggestion-chip" data-query="Cum funcționează AI în 2025?">
+                            🤖 Cum funcționează AI în 2025?
+                        </div>
+                        <div class="suggestion-chip" data-query="Cele mai bune laptopuri pentru programare">
+                            💻 Cele mai bune laptopuri pentru programare
+                        </div>
+                        <div class="suggestion-chip" data-query="Rețete sănătoase pentru micul dejun">
+                            🥗 Rețete sănătoase pentru micul dejun
+                        </div>
+                        <div class="suggestion-chip" data-query="Istoria explorării spațiale">
+                            🚀 Istoria explorării spațiale
+                        </div>
+                    </div>
+                    
+                    <div class="ai-response" id="aiResponse">
+                        <div class="response-header">
+                            <div class="ai-avatar">🧠</div>
+                            <div class="response-meta">
+                                <div class="response-title">Comet AI</div>
+                                <div class="response-time">Răspuns în 0.3 secunde</div>
+                            </div>
+                        </div>
+                        
+                        <div class="response-content" id="responseContent">
+                            <span class="typing-animation"></span>
+                        </div>
+                        
+                        <div class="response-sources">
+                            <div class="sources-title">📚 Surse verificate automat:</div>
+                            <div class="sources-list" id="sourcesList">
+                                <!-- Sources will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-features">
+            <h3 class="features-title">🌟 Ce face Comet Browser special?</h3>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🧠</span>
+                    <h4 class="feature-title">AI Conversațional</h4>
+                    <p class="feature-description">
+                        În loc să navighezi prin zeci de link-uri, conversezi direct cu AI-ul. 
+                        Întrebi natural și primești răspunsuri complete, ca într-o discuție cu un expert.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h4 class="feature-title">Răspunsuri Instant</h4>
+                    <p class="feature-description">
+                        Fără așteptare, fără scroll infinit. Comet procesează milioane de surse 
+                        în milisecunde și îți oferă exact ce cauți, structurat și ușor de înțeles.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h4 class="feature-title">Surse Verificate</h4>
+                    <p class="feature-description">
+                        Toate răspunsurile sunt susținute de surse credibile, verificate automat. 
+                        Vezi exact de unde vine informația și accesezi sursele originale cu un clic.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🔄</span>
+                    <h4 class="feature-title">Context Persistent</h4>
+                    <p class="feature-description">
+                        Comet își amintește conversația ta. Poți să întrebi "și mai mult despre asta?" 
+                        și AI-ul înțelege contextul, făcând căutarea într-adevăr conversațională.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h4 class="feature-title">Rezultate Personalizate</h4>
+                    <p class="feature-description">
+                        Cu timpul, Comet învață preferințele tale și îți oferă rezultate din ce în ce 
+                        mai relevante pentru stilul tău de căutare și domeniile care te interesează.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h4 class="feature-title">Web + AI Integrat</h4>
+                    <p class="feature-description">
+                        Nu doar un moteur de căutare, ci un asistent inteligent care combină 
+                        cunoștințele din întregul web cu puterea AI-ului modern într-o singură interfață.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3 class="cta-title">🎆 Gata să experimentezi viitorul căutării?</h3>
+            <p class="cta-description">
+                Comet Browser este disponibil în early access. Alătură-te celor care 
+                redefinesc modul în care interacționăm cu informația online.
+            </p>
+            <a href="https://dub.sh/gXANUT1" target="_blank" class="cta-button">
+                🌟 Obține acces la Comet Browser
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Demo responses for different queries
+        const demoResponses = {
+            "Cum funcționează AI în 2025?": {
+                content: `În 2025, inteligența artificială funcționează prin modele de limbaj mari (LLM) precum GPT-4, Claude și Llama, care sunt antrenate pe cantități masive de text pentru a înțelege și genera limbaj natural. Aceste sisteme folosesc arhitecturi transformer cu miliarde de parametri pentru a procesa și răspunde la întrebări complexe.
+
+**Principalele tehnologii AI din 2025:**
+• **Modele multimodale** - pot procesa text, imagini, audio și video simultan
+• **AI agentic** - sisteme care pot executa sarcini autonome și iau decizii
+• **Retrieval Augmented Generation (RAG)** - combină cunoștințele pre-antrenate cu informații actuale
+• **Fine-tuning specializat** - modele adaptate pentru domenii specifice
+
+AI-ul modern se bazează pe training masiv cu feedback uman (RLHF) pentru a fi util, inofensiv și onest în răspunsurile sale.`,
+                sources: [
+                    { title: "OpenAI GPT-4 Technical Report", url: "openai.com" },
+                    { title: "Anthropic Claude 3 Research", url: "anthropic.com" },
+                    { title: "Meta Llama 3.3 Documentation", url: "meta.ai" },
+                    { title: "Google DeepMind AI Progress", url: "deepmind.com" }
+                ]
+            },
+            "Cele mai bune laptopuri pentru programare": {
+                content: `Pentru programare în 2025, următoarele laptopuri oferă cea mai bună performanță și experiență de dezvoltare:
+
+**🏆 Top Recomandări:**
+
+**MacBook Pro M3 (14"/16")** - Ideal pentru dezvoltare iOS/macOS, web development
+• Procesor Apple M3 cu până la 12 core-uri
+• Până la 128GB RAM unificat
+• Baterie 15-22 ore pentru coding intensiv
+• Display Liquid Retina XDR perfect pentru cod
+
+**ThinkPad X1 Carbon Gen 12** - Cel mai bun laptop business pentru programming
+• Intel Core i7-1355U sau AMD Ryzen 7 PRO
+• Până la 64GB LPDDR5 RAM
+• Tastatură legendară pentru typing confortabil
+• Durabilitate militară + securitate enterprise
+
+**Dell XPS 15** - Echilibru perfect performanță/preț
+• Intel Core i9-13900HK sau RTX 4070 pentru ML/AI
+• Display OLED 4K opțional pentru design work
+• Construcție premium din carbon fiber
+
+**Framework Laptop 16** - Modular și reparabil
+• Componente înlocuibile și upgrade-abile
+• Perfect pentru dezvoltatori care vor control total
+• GPU modular pentru machine learning
+
+**Aspecte cheie pentru programming:**
+• Minimum 16GB RAM (32GB pentru containerizare heavy)
+• SSD NVMe rapid pentru build-uri rapide
+• Display de calitate (1440p+) pentru productivitate
+• Porturi suficiente sau adaptoare de calitate`,
+                sources: [
+                    { title: "Laptop Buying Guide 2025 - TechRadar", url: "techradar.com" },
+                    { title: "Best Developer Laptops - Stack Overflow Survey", url: "stackoverflow.com" },
+                    { title: "MacBook Pro M3 Review - The Verge", url: "theverge.com" },
+                    { title: "Programming Laptop Requirements - GitHub", url: "github.com" }
+                ]
+            },
+            "Rețete sănătoase pentru micul dejun": {
+                content: `Iată rețete nutritive și delicioase pentru un mic dejun sănătos în 2025:
+
+**🥗 Smoothie Bowl cu Superfood**
+*Timp: 5 minute*
+• 1 banană înghețată
+• 1/2 cană fructe de pădure
+• 1 lingură chia seeds
+• 1 lingură pudră proteină vanilie
+• 1/4 cană lapte de migdale
+• Topping: granola, nucă de cocos, goji berries
+
+**🥑 Avocado Toast Premium**
+*Timp: 8 minute*
+• 2 felii pâine integrală (fermentată natural)
+• 1 avocado copt, mashed cu lămâie și sare
+• 2 ouă poched sau fierte tare
+• Roșii cherry, radish slivered
+• Semințe de floarea-soarelui și za'atar
+
+**🥞 Pancakes proteice cu Ovăz**
+*Timp: 15 minute*
+• 1/2 cană ovăz măcinat fin
+• 2 ouă întregi
+• 1/2 banană zdrobită
+• 1 linguriță scorțișoară
+• Pudră de copt
+• Sirop de arțar natural și fructe proaspete
+
+**🍳 Scrambled Eggs cu Legume**
+*Timp: 10 minute*
+• 3 ouă de la găini crescute natural
+• Spanac proaspăt, ciuperci, ardei gras
+• Brânză feta sau goat cheese
+• Ulei de măsline extra virgin
+• Ierburi proaspete (pătrunjel, mărar)
+
+**💡 Tips pentru succes:**
+• Pregătește ingredientele seara anterioară
+• Combină proteine + fibre + grăsimi sănătoase
+• Hidratează-te cu 500ml apă înainte de masă
+• Evită zahărul rafinat și procesate`,
+                sources: [
+                    { title: "Healthy Breakfast Recipes - Harvard Health", url: "health.harvard.edu" },
+                    { title: "Nutrition Guidelines 2025 - Mayo Clinic", url: "mayoclinic.org" },
+                    { title: "Plant-Based Breakfast Ideas - Healthline", url: "healthline.com" },
+                    { title: "Meal Prep for Busy Mornings - EatingWell", url: "eatingwell.com" }
+                ]
+            },
+            "Istoria explorării spațiale": {
+                content: `Explorarea spațială a evoluat dramatic de la primele rachete până la misiunile moderne către Marte și planurile de colonizare:
+
+**🚀 Perioada Pionierilor (1950s-1960s)**
+• **1957** - Sputnik 1, primul satelit artificial (URSS)
+• **1961** - Yuri Gagarin, primul om în spațiu
+• **1969** - Apollo 11, Neil Armstrong pe Lună: "Un mic pas pentru om..."
+
+**🛰️ Era Stațiilor Spațiale (1970s-1990s)**
+• **1971** - Salyut 1, prima stație spațială
+• **1981** - Prima misiune Space Shuttle
+• **1998** - Începutul construcției ISS (Stația Spațială Internațională)
+
+**🌌 Era Modernă (2000s-2020s)**
+• **2003** - China devine a 3-a națiune cu zbor spațial uman
+• **2008** - SpaceX, primul zbor privat către ISS
+• **2020** - Perseverance pe Marte, primul elicopter pe altă planetă
+
+**🚀 Viitorul Apropiat (2025-2030)**
+• **Artemis Program** - întoarcerea pe Lună până în 2026
+• **Mars Sample Return** - aducerea de mostre de pe Marte
+• **Stația Gateway** - stația lunară orbitală
+• **Turismul spațial** - zbor comercial accesibil
+
+**🌟 Perspective pe Termen Lung:**
+• Baze permanente pe Lună pentru recursos mining
+• Prima misiune umană pe Marte (2030s)
+• Terraforming și colonizarea planetară
+• Explorarea sateliților Europa și Enceladus pentru viață
+
+**Impactul tehnologic:**
+Explorarea spațială a generat inovații în GPS, materiale avansate, computere, medicină și telecomunicații care folosim zilnic.`,
+                sources: [
+                    { title: "NASA History of Space Exploration", url: "nasa.gov" },
+                    { title: "SpaceX Achievements Timeline", url: "spacex.com" },
+                    { title: "Artemis Mission Plan - ESA", url: "esa.int" },
+                    { title: "Future of Mars Exploration - JPL", url: "jpl.nasa.gov" }
+                ]
+            }
+        };
+        
+        let isTyping = false;
+        
+        function typeWriter(text, element, speed = 30) {
+            let i = 0;
+            element.innerHTML = '';
+            isTyping = true;
+            
+            function type() {
+                if (i < text.length) {
+                    if (text.charAt(i) === '\n') {
+                        element.innerHTML += '<br>';
+                    } else {
+                        element.innerHTML += text.charAt(i);
+                    }
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    isTyping = false;
+                }
+            }
+            type();
+        }
+        
+        function showResponse(query) {
+            const response = demoResponses[query];
+            if (!response) return;
+            
+            const responseDiv = document.getElementById('aiResponse');
+            const contentDiv = document.getElementById('responseContent');
+            const sourcesDiv = document.getElementById('sourcesList');
+            
+            // Show response container
+            responseDiv.classList.add('show');
+            
+            // Clear and populate sources immediately
+            sourcesDiv.innerHTML = '';
+            response.sources.forEach(source => {
+                const sourceItem = document.createElement('div');
+                sourceItem.className = 'source-item';
+                sourceItem.innerHTML = `
+                    <div class="source-title">${source.title}</div>
+                    <div class="source-url">${source.url}</div>
+                `;
+                sourcesDiv.appendChild(sourceItem);
+            });
+            
+            // Type the response content
+            typeWriter(response.content, contentDiv, 20);
+            
+            // Scroll to response
+            setTimeout(() => {
+                responseDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+        
+        // Search input handler
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !isTyping) {
+                const query = this.value.trim();
+                if (query && demoResponses[query]) {
+                    showResponse(query);
+                } else if (query) {
+                    // Generic response for unlisted queries
+                    const responseDiv = document.getElementById('aiResponse');
+                    const contentDiv = document.getElementById('responseContent');
+                    const sourcesDiv = document.getElementById('sourcesList');
+                    
+                    responseDiv.classList.add('show');
+                    
+                    sourcesDiv.innerHTML = `
+                        <div class="source-item">
+                            <div class="source-title">Wikipedia</div>
+                            <div class="source-url">wikipedia.org</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-title">Stack Overflow</div>
+                            <div class="source-url">stackoverflow.com</div>
+                        </div>
+                    `;
+                    
+                    const genericResponse = `Aceasta este o demonstrație a capabilităților Comet Browser. În versiunea reală, AI-ul ar procesa întrebarea ta "${query}" și ar genera un răspuns complet bazat pe cele mai recente informații din web.\n\nComet Browser poate răspunde la orice întrebare, de la cele simple la cele complexe, folosind surse verificate și oferind context relevant pentru nevoile tale specifice.`;
+                    
+                    typeWriter(genericResponse, contentDiv, 25);
+                    
+                    setTimeout(() => {
+                        responseDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            }
+        });
+        
+        // Suggestion chips handler
+        document.querySelectorAll('.suggestion-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                const query = this.dataset.query;
+                searchInput.value = query;
+                
+                if (!isTyping) {
+                    setTimeout(() => {
+                        showResponse(query);
+                    }, 200);
+                }
+            });
+        });
+        
+        // Simulate some activity on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                searchInput.focus();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
