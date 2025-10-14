@@ -1,10 +1,11 @@
-// Dub Analytics Integration for Comet Quest MVP
+// Dub Analytics Integration for Comet Quest MVP - Comet Browser Prize Focus
 class DubIntegration {
     constructor() {
-        this.dubAPIKey = 'dub_i9qAEcHQuuKKBdEPRrVyTamx'; // Updated API key
+        this.dubAPIKey = 'dub_i9qAEcHQuuKKBdEPRrVyTamx'; // Real Dub API key
         this.projectSlug = 'comet-quest';
         this.baseURL = 'https://gzeu.github.io/comet-quest-mvp';
         this.referralCount = parseInt(localStorage.getItem('referralCount') || '0');
+        this.cometInviteEarned = localStorage.getItem('cometInviteEarned') === 'true';
         
         this.init();
     }
@@ -21,27 +22,44 @@ class DubIntegration {
         // Update UI with stored referral count
         document.getElementById('referralCount').textContent = this.referralCount;
         
-        // Setup invite button
-        document.getElementById('inviteBtn').addEventListener('click', () => {
-            this.generateLinkedInInvite();
-        });
+        // Setup enhanced invite buttons
+        const inviteBtn = document.getElementById('inviteBtn');
+        const shareBtn = document.getElementById('shareBtn');
         
-        // Track page view
-        this.trackEvent('page_view', {
-            page: 'comet-quest-home',
+        if (inviteBtn) {
+            inviteBtn.addEventListener('click', () => {
+                this.generateCometInvitation();
+            });
+        }
+        
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                this.shareAchievement();
+            });
+        }
+        
+        // Track page view with Comet focus
+        this.trackEvent('comet_quest_visit', {
+            page: 'comet-browser-invitation-game',
+            user_goal: 'earn_comet_browser_access',
             timestamp: new Date().toISOString()
         });
         
         // Check for referral parameter
         this.checkReferralCode();
+        
+        // Initialize UI state
+        this.updateUIState();
     }
     
-    // Generate unique referral link for LinkedIn sharing
-    async generateReferralLink() {
+    // Generate Comet Browser invitation link
+    async generateCometInvitation() {
         const userId = this.getUserId();
         const referralCode = this.generateReferralCode(userId);
         
-        // Create Dub short link
+        this.showNotification('🎯 Creez invitația ta pentru Comet Browser...', 'info');
+        
+        // Create Dub short link focused on Comet Browser
         try {
             const response = await fetch('https://api.dub.co/links', {
                 method: 'POST',
@@ -50,17 +68,17 @@ class DubIntegration {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    url: `${this.baseURL}?ref=${referralCode}`,
-                    key: `comet-${referralCode}`,
+                    url: `${this.baseURL}?ref=${referralCode}&source=comet-invite`,
+                    key: `comet-browser-${referralCode}`,
                     domain: 'dub.sh',
-                    title: 'Comet Quest 🚀 - Join the Space Adventure!',
-                    description: 'Become a Comet Browser pilot and explore the galaxy of information with Perplexity!'
+                    title: '🎯 Câștigă Invitația la Comet Browser - Comet Quest',
+                    description: 'Joacă Comet Quest, devino Explorator Cosmic și câștigă accesul timpuriu la Comet Browser de la Perplexity!'
                 })
             });
             
             if (response.ok) {
                 const data = await response.json();
-                console.log('✅ Dub link created:', data);
+                console.log('✅ Comet invitation link created:', data);
                 return data.shortLink;
             } else {
                 const errorData = await response.json();
@@ -68,165 +86,304 @@ class DubIntegration {
                 throw new Error(`Dub API error: ${response.status}`);
             }
         } catch (error) {
-            console.log('⚠️ Using fallback referral link:', error.message);
+            console.log('⚠️ Using fallback invitation link:', error.message);
         }
         
-        // Fallback to direct link with referral code
-        return `${this.baseURL}?ref=${referralCode}`;
+        // Fallback to direct link
+        return `${this.baseURL}?ref=${referralCode}&source=comet-invite`;
     }
     
-    // Generate LinkedIn invitation
+    // Enhanced LinkedIn invitation for Comet Browser
     async generateLinkedInInvite() {
-        this.showNotification('🔗 Creating your referral link...', 'info');
+        const referralLink = await this.generateCometInvitation();
         
-        const referralLink = await this.generateReferralLink();
-        
-        // LinkedIn sharing parameters
+        // Comet Browser focused LinkedIn message
         const linkedInText = encodeURIComponent(
-            `🚀 Join me in Comet Quest! \n\n` +
-            `Become a Comet Browser pilot and explore the galaxy of information with Perplexity AI! \n\n` +
-            `✨ Interactive space game\n` +
-            `🏆 Leaderboard competition\n` +
-            `💼 Professional networking\n` +
-            `🎆 Exclusive badges & rewards\n\n` +
-            `Play now and let's explore the cosmos together! 🌌\n\n` +
-            `#CometQuest #PerplexityAI #TechInnovation #Gaming`
+            `🎯 INVITAȚIE SPECIALĂ: Câștigă Accesul la Comet Browser! \n\n` +
+            `🚀 Joacă Comet Quest și devino Explorator Cosmic pentru a câștiga invitația exclusivă la Comet Browser de la Perplexity! \n\n` +
+            `🎆 Ce poți câștiga:\n` +
+            `• 🎯 Acces timpuriu la Comet Browser\n` +
+            `• 🏆 Badge-uri exclusive de Explorator Cosmic\n` +
+            `• 🌌 Explorarea viitorului căutării cu AI\n\n` +
+            `Hai să explorăm galaxia cunoașterii împreună! 🌌\n\n` +
+            `#CometBrowser #PerplexityAI #CometQuest #AISearch #Innovation`
         );
         
         const linkedInURL = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralLink)}&summary=${linkedInText}`;
         
-        // Track invite attempt
-        this.trackEvent('invite_generated', {
+        // Track Comet invitation attempt
+        this.trackEvent('comet_invitation_generated', {
             platform: 'linkedin',
             referral_link: referralLink,
+            invitation_type: 'comet_browser_access',
             timestamp: new Date().toISOString()
         });
         
         // Open LinkedIn sharing window
         const popup = window.open(
             linkedInURL,
-            'linkedin-share',
-            'width=600,height=600,scrollbars=yes,resizable=yes'
+            'comet-invite-linkedin',
+            'width=600,height=700,scrollbars=yes,resizable=yes'
         );
         
-        // Track successful share (approximate)
+        // Track successful share
         const checkClosed = setInterval(() => {
             if (popup.closed) {
                 clearInterval(checkClosed);
-                this.handleShareComplete();
+                this.handleCometInviteComplete();
             }
         }, 1000);
     }
     
-    // Handle share completion
-    handleShareComplete() {
+    // Share achievement on social media
+    async shareAchievement() {
+        const score = parseInt(document.getElementById('playerScore').textContent || '0');
+        const badge = document.getElementById('playerBadge').textContent;
+        const referralLink = await this.generateCometInvitation();
+        
+        const shareText = encodeURIComponent(
+            `🎉 AM CÂȘTIGAT INVITAȚIA LA COMET BROWSER! \n\n` +
+            `🏆 Rang: ${badge}\n` +
+            `🚀 Puncte Cosmic: ${score}\n` +
+            `🎯 Status: Explorator Cosmic Certificat\n\n` +
+            `🌌 Acum am acces timpuriu la Comet Browser de la Perplexity! \n\n` +
+            `Vrei să câștigi și tu? Joacă Comet Quest!\n\n` +
+            `#CometBrowser #Achievement #PerplexityAI #CometQuest`
+        );
+        
+        const shareURL = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralLink)}&summary=${shareText}`;
+        
+        window.open(shareURL, 'share-achievement', 'width=600,height=600');
+        
+        this.trackEvent('achievement_shared', {
+            achievement_type: 'comet_browser_access',
+            user_score: score,
+            user_badge: badge,
+            timestamp: new Date().toISOString()
+        });
+        
+        this.showNotification('📢 Realizeaza ta a fost distribuită!', 'success');
+    }
+    
+    // Handle Comet invitation completion
+    handleCometInviteComplete() {
         // Increment referral count
         this.referralCount++;
         localStorage.setItem('referralCount', this.referralCount.toString());
         document.getElementById('referralCount').textContent = this.referralCount;
         
-        // Show success message
-        this.showNotification('✨ Invitation sent! Your referral link is active.', 'success');
+        // Check if user earned Comet Browser access
+        const score = parseInt(document.getElementById('playerScore').textContent || '0');
+        if (score >= 500 && this.referralCount >= 3) {
+            this.awardCometBrowserAccess();
+        }
         
-        // Track successful invite
-        this.trackEvent('invite_completed', {
+        // Show success message
+        this.showNotification(
+            '✨ Invitația pentru Comet Browser a fost trimisă! Link-ul tău de referral este activ.', 
+            'success'
+        );
+        
+        // Track successful Comet invite
+        this.trackEvent('comet_invitation_completed', {
             total_invites: this.referralCount,
+            user_score: score,
+            comet_access_earned: score >= 500 && this.referralCount >= 3,
             timestamp: new Date().toISOString()
         });
         
-        // Update leaderboard position
+        // Update leaderboard and UI
         this.updateLeaderboard();
+        this.updateUIState();
     }
     
-    // Check if user came from referral
-    checkReferralCode() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const referralCode = urlParams.get('ref');
-        
-        if (referralCode) {
-            // Track referral conversion
-            this.trackEvent('referral_conversion', {
-                referrer_code: referralCode,
+    // Award Comet Browser access
+    awardCometBrowserAccess() {
+        if (!this.cometInviteEarned) {
+            this.cometInviteEarned = true;
+            localStorage.setItem('cometInviteEarned', 'true');
+            
+            // Show special achievement for Comet Browser access
+            if (typeof showAchievement === 'function') {
+                showAchievement(
+                    '🎯', 
+                    'COMET BROWSER ACCESS', 
+                    'FELICITĂRI! Ai câștigat invitația la Comet Browser de la Perplexity!',
+                    true // This is the main prize
+                );
+            }
+            
+            // Track major achievement
+            this.trackEvent('comet_browser_access_earned', {
+                user_score: parseInt(document.getElementById('playerScore').textContent || '0'),
+                total_referrals: this.referralCount,
+                achievement_unlocked: true,
                 timestamp: new Date().toISOString()
             });
             
-            // Show welcome message
-            this.showNotification('🎉 Welcome to Comet Quest! You joined through a friend\'s invitation.', 'info');
+            // Show prize status in UI
+            const prizeStatus = document.getElementById('prizeStatus');
+            if (prizeStatus) {
+                prizeStatus.style.display = 'block';
+            }
+        }
+    }
+    
+    // Check if user came from Comet invitation referral
+    checkReferralCode() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const referralCode = urlParams.get('ref');
+        const source = urlParams.get('source');
+        
+        if (referralCode) {
+            // Track Comet referral conversion
+            this.trackEvent('comet_referral_conversion', {
+                referrer_code: referralCode,
+                source: source || 'unknown',
+                is_comet_invite: source === 'comet-invite',
+                timestamp: new Date().toISOString()
+            });
+            
+            // Show appropriate welcome message
+            const welcomeMessage = source === 'comet-invite' 
+                ? '🎯 Bun venit la Comet Quest! Ai fost invitat să câștigi accesul la Comet Browser!'
+                : '🎉 Bun venit la Comet Quest! Ai fost invitat de un Explorator Cosmic!';
+            
+            this.showNotification(welcomeMessage, 'info');
             
             // Clean URL
             window.history.replaceState({}, document.title, window.location.pathname);
         }
     }
     
+    // Update UI state based on progress
+    updateUIState() {
+        const score = parseInt(document.getElementById('playerScore').textContent || '0');
+        const inviteBtn = document.getElementById('inviteBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        
+        // Show appropriate buttons based on progress
+        if (this.cometInviteEarned) {
+            if (inviteBtn) inviteBtn.style.display = 'none';
+            if (shareBtn) shareBtn.style.display = 'inline-block';
+        } else if (score >= 100) {
+            if (inviteBtn) {
+                inviteBtn.style.display = 'inline-block';
+                inviteBtn.onclick = () => this.generateLinkedInInvite();
+            }
+        }
+        
+        // Update qualification indicators
+        this.updateQualificationStatus();
+    }
+    
+    // Update qualification status indicators
+    updateQualificationStatus() {
+        const score = parseInt(document.getElementById('playerScore').textContent || '0');
+        const scoreQual = document.getElementById('scoreQual');
+        const inviteQual = document.getElementById('inviteQual');
+        
+        if (scoreQual) {
+            scoreQual.textContent = score >= 500 ? '✅' : '⭕';
+        }
+        
+        if (inviteQual) {
+            inviteQual.textContent = this.referralCount >= 3 ? '✅' : '⭕';
+        }
+        
+        // Update mission progress
+        const progress = Math.min((score / 500) * 50 + (this.referralCount / 3) * 50, 100);
+        const progressBar = document.getElementById('missionProgress');
+        if (progressBar) {
+            progressBar.style.width = progress + '%';
+        }
+    }
+    
     // Generate unique user ID
     getUserId() {
-        let userId = localStorage.getItem('comet_user_id');
+        let userId = localStorage.getItem('comet_explorer_id');
         if (!userId) {
-            userId = 'pilot_' + Math.random().toString(36).substring(2, 15);
-            localStorage.setItem('comet_user_id', userId);
+            userId = 'explorer_' + Math.random().toString(36).substring(2, 15);
+            localStorage.setItem('comet_explorer_id', userId);
         }
         return userId;
     }
     
-    // Generate referral code
+    // Generate Comet-focused referral code
     generateReferralCode(userId) {
-        return userId.replace('pilot_', '') + Date.now().toString(36).slice(-4);
+        return userId.replace('explorer_', 'comet') + Date.now().toString(36).slice(-4);
     }
     
-    // Track events with Dub Analytics
+    // Enhanced event tracking with Comet focus
     trackEvent(eventName, properties = {}) {
+        const enhancedProperties = {
+            ...properties,
+            user_id: this.getUserId(),
+            session_id: this.getSessionId(),
+            game_version: 'comet-browser-focused',
+            prize_target: 'comet_browser_access',
+            user_progress: {
+                score: parseInt(document.getElementById('playerScore')?.textContent || '0'),
+                referrals: this.referralCount,
+                comet_access: this.cometInviteEarned
+            }
+        };
+        
         // Dub Analytics event tracking
         if (typeof window.dub !== 'undefined') {
-            window.dub.track(eventName, {
-                ...properties,
-                user_id: this.getUserId(),
-                session_id: this.getSessionId()
-            });
+            window.dub.track(eventName, enhancedProperties);
         }
         
-        // Console logging for development
-        console.log(`📡 Event tracked: ${eventName}`, properties);
+        // Enhanced console logging
+        console.log(`🎯 Comet Event: ${eventName}`, enhancedProperties);
     }
     
     // Get or create session ID
     getSessionId() {
         let sessionId = sessionStorage.getItem('comet_session_id');
         if (!sessionId) {
-            sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
+            sessionId = 'comet_session_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
             sessionStorage.setItem('comet_session_id', sessionId);
         }
         return sessionId;
     }
     
-    // Show notification to user
+    // Enhanced notification system
     showNotification(message, type = 'info') {
         // Create notification element
         const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        notification.textContent = message;
+        notification.className = `comet-notification comet-notification-${type}`;
+        notification.innerHTML = `
+            <div class="notification-content">
+                <div class="notification-icon">${this.getNotificationIcon(type)}</div>
+                <div class="notification-text">${message}</div>
+            </div>
+        `;
         
-        // Style notification
+        // Enhanced styling
         Object.assign(notification.style, {
             position: 'fixed',
             top: '20px',
             right: '20px',
             padding: '15px 20px',
-            borderRadius: '8px',
+            borderRadius: '12px',
             color: 'white',
-            fontWeight: '500',
+            fontWeight: '600',
             zIndex: '1000',
-            maxWidth: '300px',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+            maxWidth: '350px',
+            boxShadow: '0 8px 25px rgba(0,0,0,0.3)',
             transform: 'translateX(100%)',
-            transition: 'transform 0.3s ease-in-out'
+            transition: 'all 0.4s ease-in-out',
+            border: '1px solid rgba(255,255,255,0.2)',
+            backdropFilter: 'blur(10px)'
         });
         
-        // Set background color based on type
+        // Set background based on type
         const colors = {
-            success: '#10b981',
-            error: '#ef4444',
-            info: '#6366f1',
-            warning: '#f59e0b'
+            success: 'linear-gradient(135deg, #10b981, #059669)',
+            error: 'linear-gradient(135deg, #ef4444, #dc2626)',
+            info: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+            warning: 'linear-gradient(135deg, #f59e0b, #d97706)'
         };
         notification.style.background = colors[type] || colors.info;
         
@@ -238,44 +395,62 @@ class DubIntegration {
             notification.style.transform = 'translateX(0)';
         }, 100);
         
-        // Auto remove after 4 seconds
+        // Auto remove
         setTimeout(() => {
             notification.style.transform = 'translateX(100%)';
             setTimeout(() => {
                 if (notification.parentNode) {
                     notification.parentNode.removeChild(notification);
                 }
-            }, 300);
-        }, 4000);
+            }, 400);
+        }, 5000);
     }
     
-    // Update leaderboard with current user
+    getNotificationIcon(type) {
+        const icons = {
+            success: '✅',
+            error: '❌',
+            info: '🎯',
+            warning: '⚠️'
+        };
+        return icons[type] || '🎯';
+    }
+    
+    // Update leaderboard with Comet focus
     updateLeaderboard() {
         const leaderboardList = document.getElementById('leaderboardList');
         const userId = this.getUserId();
         const userScore = parseInt(document.getElementById('playerScore').textContent) + (this.referralCount * 50);
         
-        // Simple leaderboard update (in real app, this would be server-side)
-        const userEntry = document.createElement('div');
-        userEntry.className = 'leader-item user-entry';
-        userEntry.style.background = 'rgba(99, 102, 241, 0.3)';
-        userEntry.innerHTML = `
-            <span class="rank">#${this.getRank(userScore)}</span>
-            <span class="name">You (🚀)</span>
-            <span class="score">${userScore.toLocaleString()}</span>
-        `;
-        
         // Remove previous user entry
-        const existingUserEntry = leaderboardList.querySelector('.user-entry');
+        const existingUserEntry = leaderboardList?.querySelector('.user-entry');
         if (existingUserEntry) {
             existingUserEntry.remove();
         }
         
-        // Add user entry at appropriate position
-        leaderboardList.appendChild(userEntry);
+        if (leaderboardList && userScore > 0) {
+            // Create enhanced user entry
+            const userEntry = document.createElement('div');
+            userEntry.className = 'leader-item user-entry';
+            userEntry.style.background = this.cometInviteEarned 
+                ? 'linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.2))'
+                : 'rgba(99, 102, 241, 0.3)';
+            
+            const status = this.cometInviteEarned ? '🎯 Comet Access' : '🏆 Explorer';
+            
+            userEntry.innerHTML = `
+                <span class="rank">#${this.getRank(userScore)}</span>
+                <span class="name">Tu (🚀)</span>
+                <span class="score">${userScore.toLocaleString()}</span>
+                <span class="status">${status}</span>
+            `;
+            
+            // Add user entry at appropriate position
+            leaderboardList.appendChild(userEntry);
+        }
     }
     
-    // Calculate user rank (simplified)
+    // Calculate user rank
     getRank(score) {
         const scores = [2450, 1890, 1420]; // Example leaderboard scores
         let rank = scores.length + 1;
@@ -290,16 +465,23 @@ class DubIntegration {
         return rank;
     }
     
-    // Get referral stats for dashboard
-    getReferralStats() {
+    // Get comprehensive stats for Comet Browser qualification
+    getCometQualificationStats() {
         return {
+            score: parseInt(document.getElementById('playerScore')?.textContent || '0'),
             referralCount: this.referralCount,
+            cometAccessEarned: this.cometInviteEarned,
             userId: this.getUserId(),
-            totalScore: parseInt(document.getElementById('playerScore').textContent) + (this.referralCount * 50)
+            qualificationProgress: {
+                scoreQualified: parseInt(document.getElementById('playerScore')?.textContent || '0') >= 500,
+                referralQualified: this.referralCount >= 3,
+                fullyQualified: this.cometInviteEarned
+            },
+            totalScore: parseInt(document.getElementById('playerScore')?.textContent || '0') + (this.referralCount * 50)
         };
     }
 
-    // Test API connection
+    // Test API connection with Comet focus
     async testAPIConnection() {
         try {
             const response = await fetch('https://api.dub.co/workspaces', {
@@ -312,31 +494,38 @@ class DubIntegration {
             
             if (response.ok) {
                 const data = await response.json();
-                console.log('✅ Dub API connection successful:', data);
-                this.showNotification('✅ Dub API connected successfully!', 'success');
+                console.log('✅ Comet Quest Dub API connection successful:', data);
+                this.showNotification('✅ Sistem de invitații Comet Browser activ!', 'success');
                 return true;
             } else {
-                console.error('❌ Dub API connection failed:', response.status);
-                this.showNotification('❌ Dub API connection failed', 'error');
+                console.error('❌ Comet Quest API connection failed:', response.status);
+                this.showNotification('❌ Sistem de invitații temporar indisponibil', 'error');
                 return false;
             }
         } catch (error) {
-            console.error('❌ API test error:', error);
-            this.showNotification('❌ API connection error', 'error');
+            console.error('❌ Comet API test error:', error);
+            this.showNotification('❌ Eroare la conectarea sistemului de invitații', 'error');
             return false;
         }
     }
 }
 
-// Initialize Dub integration when page loads
+// Initialize Comet Quest Dub integration when page loads
 window.addEventListener('load', () => {
-    window.dubIntegration = new DubIntegration();
+    window.cometDubIntegration = new DubIntegration();
     
-    // Test API connection on load (for debugging)
+    // Test API connection with Comet branding
     setTimeout(() => {
-        window.dubIntegration.testAPIConnection();
+        window.cometDubIntegration.testAPIConnection();
+    }, 2000);
+    
+    // Update UI state periodically
+    setInterval(() => {
+        if (window.cometDubIntegration) {
+            window.cometDubIntegration.updateQualificationStatus();
+        }
     }, 2000);
 });
 
-// Export for potential external use
-window.CometQuestDub = DubIntegration;
+// Export for external use with Comet branding
+window.CometBrowserIntegration = DubIntegration;
