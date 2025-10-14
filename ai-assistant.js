@@ -1,7 +1,7 @@
 /**
  * 🤖 Enhanced Groq AI Assistant pentru Comet Quest MVP
- * Fix: Integrat direct cu environment variable din GitHub Pages
- * Auto-detectează API key din environment și funcționează fără setup manual
+ * FIXED: Se deschide întotdeauna, User Setup method (cea mai practică)
+ * Auto-inițializat cu UI functional indiferent de API key
  */
 
 class GroqAIAssistant {
@@ -20,64 +20,56 @@ class GroqAIAssistant {
             minuteTokenLimit: 6000
         };
         
-        // Auto-initialize cu environment key
-        this.initializeFromEnvironment();
+        // FIXED: Întotdeauna inițializează UI-ul
         this.initializeInterface();
         this.loadSettings();
         this.setupGameIntegration();
+        
+        // Auto-încarcă API key dacă există
+        this.loadSavedAPIKey();
+        
+        console.log('✅ AI Assistant initialized - UI ready');
     }
     
     /**
-     * Auto-detectează API key din environment sau user settings
+     * Încarcă API key salvat (dacă există)
      */
-    async initializeFromEnvironment() {
+    loadSavedAPIKey() {
         try {
-            // Prima opțiune: încearcă să detecteze din environment
-            // GitHub Pages nu expune environment variables direct în client
-            // Dar putem folosi un approach alternativ cu un meta tag sau script
-            
-            // Verifică dacă există meta tag cu API key
-            const metaApiKey = document.querySelector('meta[name="groq-api-key"]')?.content;
-            if (metaApiKey && metaApiKey !== 'undefined' && metaApiKey.length > 20) {
-                this.apiKey = metaApiKey;
-                this.isActive = true;
-                console.log('✅ Groq API Key loaded from meta tag');
-                return;
-            }
-            
-            // Verifică window.GROQ_API_KEY dacă e setat prin script
-            if (window.GROQ_API_KEY && window.GROQ_API_KEY !== 'undefined' && window.GROQ_API_KEY.length > 20) {
-                this.apiKey = window.GROQ_API_KEY;
-                this.isActive = true;
-                console.log('✅ Groq API Key loaded from window variable');
-                return;
-            }
-            
-            // Fallback: încearcă din localStorage (user setup anterior)
             const savedKey = localStorage.getItem('groq_api_key');
             if (savedKey) {
-                try {
-                    this.apiKey = atob(savedKey);
-                    if (this.apiKey && this.apiKey.length > 20) {
-                        // Testează key-ul salvat
-                        const isValid = await this.testAPIKey(this.apiKey);
-                        if (isValid) {
-                            this.isActive = true;
-                            console.log('✅ Groq API Key loaded from localStorage');
-                            return;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Saved API key invalid, clearing...');
-                    localStorage.removeItem('groq_api_key');
+                this.apiKey = atob(savedKey);
+                if (this.apiKey && this.apiKey.length > 20) {
+                    this.activateAI();
+                    console.log('✅ API Key loaded from storage');
                 }
             }
-            
-            console.log('ℹ️ No valid API key found, user setup required');
-            
         } catch (error) {
-            console.warn('Error loading API key:', error);
+            console.warn('Saved API key invalid, clearing...');
+            localStorage.removeItem('groq_api_key');
         }
+    }
+    
+    /**
+     * Activează AI cu key valid
+     */
+    activateAI() {
+        this.isActive = true;
+        
+        // Update UI elements
+        const setupDiv = document.getElementById('ai-setup');
+        const chatDiv = document.getElementById('ai-chat');
+        const sendBtn = document.getElementById('ai-send');
+        
+        if (setupDiv) setupDiv.style.display = 'none';
+        if (chatDiv) {
+            chatDiv.style.display = 'block';
+            chatDiv.style.opacity = '1';
+        }
+        if (sendBtn) sendBtn.disabled = false;
+        
+        this.updateStatus('active');
+        this.addWelcomeMessage();
     }
     
     /**
@@ -91,10 +83,10 @@ class GroqAIAssistant {
     }
     
     /**
-     * Creează interfața AI cu design modern și funcții avansate
+     * Crează interfața AI cu design modern și funcții avansate
      */
     createAIInterface() {
-        // Verifică dacă interfața existe deja
+        // Verifică dacă interfața există deja
         if (document.getElementById('ai-assistant-container')) {
             return;
         }
@@ -111,7 +103,7 @@ class GroqAIAssistant {
                     </div>
                     <div class="ai-btn-info">
                         <span class="ai-btn-text">AI Assistant</span>
-                        <span class="ai-btn-subtitle" id="ai-btn-subtitle">Groq Ready</span>
+                        <span class="ai-btn-subtitle" id="ai-btn-subtitle">Click to start</span>
                     </div>
                     <div class="ai-status-indicator" id="ai-status"></div>
                 </div>
@@ -181,7 +173,7 @@ class GroqAIAssistant {
                 </div>
                 
                 <!-- API Key Setup Enhanced -->
-                <div id="ai-setup" class="ai-setup ai-setup-enhanced" style="display: ${this.isActive ? 'none' : 'block'}">
+                <div id="ai-setup" class="ai-setup ai-setup-enhanced">
                     <div class="setup-content">
                         <div class="setup-visual">
                             <div class="setup-icon">🔑</div>
@@ -195,7 +187,7 @@ class GroqAIAssistant {
                                 <input type="password" 
                                        id="groq-api-key" 
                                        class="api-input api-input-modern" 
-                                       placeholder="sk-...">
+                                       placeholder="gsk_...">
                                 <div class="input-decoration"></div>
                             </div>
                             <button id="save-api-key" class="api-save-btn api-save-modern">
@@ -241,7 +233,7 @@ class GroqAIAssistant {
                 </div>
                 
                 <!-- Chat Interface Enhanced -->
-                <div id="ai-chat" class="ai-chat ai-chat-enhanced" style="display: ${this.isActive ? 'block' : 'none'}">
+                <div id="ai-chat" class="ai-chat ai-chat-enhanced" style="display: none;">
                     <!-- Welcome Message -->
                     <div id="ai-welcome" class="ai-welcome">
                         <div class="welcome-icon">👋</div>
@@ -321,7 +313,7 @@ class GroqAIAssistant {
                                     <button id="ai-context-toggle" class="context-toggle" title="Toggle Context">
                                         🧠
                                     </button>
-                                    <button id="ai-send" class="ai-send-btn ai-send-modern" ${this.isActive ? '' : 'disabled'}>
+                                    <button id="ai-send" class="ai-send-btn ai-send-modern" disabled>
                                         <span class="send-icon">🚀</span>
                                         <div class="send-ripple"></div>
                                     </button>
@@ -351,7 +343,7 @@ class GroqAIAssistant {
                                     </div>
                                     <div class="ai-status-footer">
                                         <div class="status-dot" id="status-dot"></div>
-                                        <span class="status-label">${this.isActive ? 'Online' : 'Setup'}</span>
+                                        <span class="status-label" id="status-label">Setup</span>
                                     </div>
                                 </div>
                             </div>
@@ -426,11 +418,7 @@ class GroqAIAssistant {
         `;
         
         document.body.appendChild(aiContainer);
-        
-        // Auto-initialize chat dacă API key e disponibil
-        if (this.isActive) {
-            this.initializeChat();
-        }
+        console.log('✅ AI Interface created');
     }
     
     /**
@@ -438,9 +426,12 @@ class GroqAIAssistant {
      */
     setupEventListeners() {
         // Toggle AI Panel
-        document.getElementById('ai-toggle-btn')?.addEventListener('click', () => {
-            this.togglePanel();
-        });
+        const toggleBtn = document.getElementById('ai-toggle-btn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                this.togglePanel();
+            });
+        }
         
         // Quick Actions
         document.addEventListener('click', (e) => {
@@ -451,55 +442,81 @@ class GroqAIAssistant {
         });
         
         // Panel Controls
-        document.getElementById('ai-close-btn')?.addEventListener('click', () => {
-            this.closePanel();
-        });
+        const closeBtn = document.getElementById('ai-close-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                this.closePanel();
+            });
+        }
         
-        document.getElementById('ai-minimize-btn')?.addEventListener('click', () => {
-            this.minimizePanel();
-        });
+        const minimizeBtn = document.getElementById('ai-minimize-btn');
+        if (minimizeBtn) {
+            minimizeBtn.addEventListener('click', () => {
+                this.minimizePanel();
+            });
+        }
         
-        document.getElementById('ai-settings-btn')?.addEventListener('click', () => {
-            this.toggleSettings();
-        });
+        const settingsBtn = document.getElementById('ai-settings-btn');
+        if (settingsBtn) {
+            settingsBtn.addEventListener('click', () => {
+                this.toggleSettings();
+            });
+        }
         
         // Context Controls
-        document.getElementById('ai-context-btn')?.addEventListener('click', () => {
-            this.toggleContextMode();
-        });
+        const contextBtn = document.getElementById('ai-context-btn');
+        if (contextBtn) {
+            contextBtn.addEventListener('click', () => {
+                this.toggleContextMode();
+            });
+        }
         
-        document.getElementById('ai-context-toggle')?.addEventListener('click', () => {
-            this.toggleContextActions();
-        });
+        const contextToggle = document.getElementById('ai-context-toggle');
+        if (contextToggle) {
+            contextToggle.addEventListener('click', () => {
+                this.toggleContextActions();
+            });
+        }
         
         // API Key Setup
-        document.getElementById('save-api-key')?.addEventListener('click', () => {
-            this.saveAPIKey();
-        });
-        
-        document.getElementById('groq-api-key')?.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
+        const saveKeyBtn = document.getElementById('save-api-key');
+        if (saveKeyBtn) {
+            saveKeyBtn.addEventListener('click', () => {
                 this.saveAPIKey();
-            }
-        });
+            });
+        }
+        
+        const keyInput = document.getElementById('groq-api-key');
+        if (keyInput) {
+            keyInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    this.saveAPIKey();
+                }
+            });
+        }
         
         // Chat Functions
-        document.getElementById('ai-send')?.addEventListener('click', () => {
-            this.sendMessage();
-        });
-        
-        document.getElementById('ai-input')?.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
+        const sendBtn = document.getElementById('ai-send');
+        if (sendBtn) {
+            sendBtn.addEventListener('click', () => {
                 this.sendMessage();
-            }
-        });
+            });
+        }
         
-        document.getElementById('ai-input')?.addEventListener('input', (e) => {
-            this.autoResizeTextarea(e.target);
-            this.toggleSendButton();
-            this.updateTypingIndicator();
-        });
+        const input = document.getElementById('ai-input');
+        if (input) {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendMessage();
+                }
+            });
+            
+            input.addEventListener('input', (e) => {
+                this.autoResizeTextarea(e.target);
+                this.toggleSendButton();
+            });
+        }
         
         // Enhanced Suggestions
         document.addEventListener('click', (e) => {
@@ -518,23 +535,37 @@ class GroqAIAssistant {
         });
         
         // Model Selection
-        document.getElementById('model-select')?.addEventListener('change', () => {
-            this.onModelChange();
-        });
+        const modelSelect = document.getElementById('model-select');
+        if (modelSelect) {
+            modelSelect.addEventListener('change', () => {
+                this.onModelChange();
+            });
+        }
         
         // Settings
-        document.getElementById('reset-conversation')?.addEventListener('click', () => {
-            this.resetConversation();
-        });
+        const resetBtn = document.getElementById('reset-conversation');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                this.resetConversation();
+            });
+        }
         
-        document.getElementById('change-api-key')?.addEventListener('click', () => {
-            this.showAPIKeySetup();
-        });
+        const changeKeyBtn = document.getElementById('change-api-key');
+        if (changeKeyBtn) {
+            changeKeyBtn.addEventListener('click', () => {
+                this.showAPIKeySetup();
+            });
+        }
         
         // Voice Input (placeholder)
-        document.getElementById('ai-voice-btn')?.addEventListener('click', () => {
-            this.showNotification('🎙️ Voice input va fi disponibil curând!', 'info');
-        });
+        const voiceBtn = document.getElementById('ai-voice-btn');
+        if (voiceBtn) {
+            voiceBtn.addEventListener('click', () => {
+                this.showNotification('🎙️ Voice input va fi disponibil curând!', 'info');
+            });
+        }
+        
+        console.log('✅ Event listeners setup complete');
     }
     
     /**
@@ -583,14 +614,17 @@ class GroqAIAssistant {
     }
     
     /**
-     * Toggle AI panel cu animație smooth enhanced
+     * Toggle AI panel cu animație smooth enhanced - FIXED: se deschide întotdeauna
      */
     togglePanel() {
         const panel = document.getElementById('ai-panel');
         const btn = document.getElementById('ai-toggle-btn');
         const quickActions = document.getElementById('ai-quick-actions');
         
-        if (!panel || !btn) return;
+        if (!panel || !btn) {
+            console.error('AI Panel elements not found');
+            return;
+        }
         
         if (panel.classList.contains('ai-panel-open')) {
             this.closePanel();
@@ -598,7 +632,7 @@ class GroqAIAssistant {
             panel.classList.add('ai-panel-open');
             btn.classList.add('ai-btn-active');
             
-            // Show quick actions
+            // Show quick actions dacă AI e activ
             if (this.isActive && quickActions) {
                 setTimeout(() => {
                     quickActions.style.display = 'flex';
@@ -609,15 +643,19 @@ class GroqAIAssistant {
             // Focus pe input după deschidere
             setTimeout(() => {
                 if (this.isActive) {
-                    document.getElementById('ai-input')?.focus();
+                    const aiInput = document.getElementById('ai-input');
+                    if (aiInput) aiInput.focus();
                 } else {
-                    document.getElementById('groq-api-key')?.focus();
+                    const keyInput = document.getElementById('groq-api-key');
+                    if (keyInput) keyInput.focus();
                 }
             }, 300);
             
             // Update context
             this.updateContextBanner();
         }
+        
+        console.log('AI Panel toggled:', panel.classList.contains('ai-panel-open'));
     }
     
     /**
@@ -671,15 +709,17 @@ class GroqAIAssistant {
     }
     
     /**
-     * Enhanced API Key setup
+     * Enhanced API Key setup - FIXED: validare și activare
      */
     async saveAPIKey() {
         const keyInput = document.getElementById('groq-api-key');
-        const apiKey = keyInput?.value.trim();
+        if (!keyInput) return;
+        
+        const apiKey = keyInput.value.trim();
         
         if (!apiKey) {
             this.showNotification('⚠️ Te rog introdu API Key-ul Groq', 'warning');
-            keyInput?.focus();
+            keyInput.focus();
             return;
         }
         
@@ -701,37 +741,20 @@ class GroqAIAssistant {
             
             if (isValid) {
                 this.apiKey = apiKey;
-                this.isActive = true;
                 
                 // Salvează securizat
                 localStorage.setItem('groq_api_key', btoa(apiKey));
                 
-                // Transition cu animație
-                const setupDiv = document.getElementById('ai-setup');
-                const chatDiv = document.getElementById('ai-chat');
+                // Activează AI
+                this.activateAI();
                 
-                if (setupDiv) {
-                    setupDiv.style.transform = 'translateY(-20px)';
-                    setupDiv.style.opacity = '0';
-                    
-                    setTimeout(() => {
-                        setupDiv.style.display = 'none';
-                        if (chatDiv) {
-                            chatDiv.style.display = 'block';
-                            
-                            // Animație de intrare
-                            setTimeout(() => {
-                                chatDiv.style.opacity = '1';
-                                chatDiv.style.transform = 'translateY(0)';
-                            }, 50);
-                        }
-                        
-                        this.initializeChat();
-                    }, 300);
-                }
-                
-                this.updateStatus('active');
                 this.showNotification('🎉 AI Assistant activat cu succes! Să începem conversația.', 'success');
+                
+                // Focus pe input
+                setTimeout(() => {
+                    const aiInput = document.getElementById('ai-input');
+                    if (aiInput) aiInput.focus();
+                }, 300);
                 
             } else {
                 throw new Error('Invalid API Key');
@@ -740,7 +763,7 @@ class GroqAIAssistant {
         } catch (error) {
             console.error('API Key validation failed:', error);
             this.showNotification('❌ API Key invalid. Verifică key-ul și încearcă din nou.', 'error');
-            keyInput?.focus();
+            keyInput.focus();
         } finally {
             if (saveBtn && originalText) {
                 saveBtn.innerHTML = originalText;
@@ -763,29 +786,16 @@ class GroqAIAssistant {
             setupDiv.style.transform = 'translateY(0)';
             
             setTimeout(() => {
-                document.getElementById('groq-api-key')?.focus();
+                const keyInput = document.getElementById('groq-api-key');
+                if (keyInput) keyInput.focus();
             }, 100);
         }
         
         this.isActive = false;
         this.updateStatus('inactive');
-        document.getElementById('ai-settings').style.display = 'none';
-    }
-    
-    /**
-     * Initialize chat cu welcome message
-     */
-    initializeChat() {
-        setTimeout(() => {
-            this.addWelcomeMessage();
-            document.getElementById('ai-input')?.focus();
-        }, 500);
         
-        // Update UI elements
-        this.updateStatus('active');
-        this.updateUsageBar();
-        this.updateActivityRing(true);
-        this.toggleSendButton();
+        const settings = document.getElementById('ai-settings');
+        if (settings) settings.style.display = 'none';
     }
     
     /**
@@ -806,13 +816,22 @@ Ce te interesează cel mai mult?`;
     }
     
     /**
-     * Enhanced message sending cu context
+     * Enhanced message sending cu context - FIXED: verifică API key
      */
     async sendMessage() {
         const input = document.getElementById('ai-input');
-        const message = input?.value.trim();
+        if (!input) return;
         
-        if (!message || !this.isActive) return;
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        // FIXED: verifică API key
+        if (!this.isActive || !this.apiKey) {
+            this.showNotification('🔑 Te rog activează mai întâi API Key-ul Groq din panoul de setup!', 'warning');
+            this.showAPIKeySetup();
+            return;
+        }
         
         // Check rate limits
         if (!this.checkRateLimit()) {
@@ -822,10 +841,8 @@ Ce te interesează cel mai mult?`;
         
         // Add user message
         this.addMessage(message, 'user');
-        if (input) {
-            input.value = '';
-            this.autoResizeTextarea(input);
-        }
+        input.value = '';
+        this.autoResizeTextarea(input);
         this.toggleSendButton();
         this.hideSuggestions();
         
@@ -839,7 +856,6 @@ Ce te interesează cel mai mult?`;
             
             // Update usage și stats
             this.updateUsage();
-            this.updateSmartSuggestions(message, response);
             
             // Track AI query
             if (window.enhancedTracking) {
@@ -863,7 +879,8 @@ Ce te interesează cel mai mult?`;
      * Enhanced Groq API call cu context avansat
      */
     async callGroqAPI(userMessage) {
-        const model = document.getElementById('model-select')?.value || 'llama-3.1-8b-instant';
+        const modelSelect = document.getElementById('model-select');
+        const model = modelSelect?.value || 'llama-3.1-8b-instant';
         
         // Enhanced system prompt cu context dinamic
         let contextualInfo = '';
@@ -908,7 +925,7 @@ ${contextualInfo}
         
         const messages = [
             { role: 'system', content: systemPrompt },
-            ...this.conversationHistory.slice(-8), // Mai multe pentru context
+            ...this.conversationHistory.slice(-8),
             { role: 'user', content: userMessage }
         ];
         
@@ -983,10 +1000,12 @@ ${contextualInfo}
         // Add copy functionality
         if (role === 'assistant') {
             const copyBtn = messageDiv.querySelector('.msg-copy');
-            copyBtn?.addEventListener('click', () => {
-                navigator.clipboard.writeText(content);
-                this.showNotification('📋 Răspuns copiat!', 'info');
-            });
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(content);
+                    this.showNotification('📋 Răspuns copiat!', 'info');
+                });
+            }
         }
         
         messagesContainer.appendChild(messageDiv);
@@ -1056,11 +1075,8 @@ ${contextualInfo}
         return 'Needs Improvement';
     }
     
-    // Toate celelalte metode rămân la fel...
+    // Toate celelalte metode necesare...
     
-    /**
-     * Testează validitatea API Key-ului
-     */
     async testAPIKey(apiKey) {
         try {
             const response = await fetch(`${this.baseURL}/chat/completions`, {
@@ -1085,7 +1101,6 @@ ${contextualInfo}
     checkRateLimit() {
         const now = Date.now();
         
-        // Reset daily counter
         if (now - this.rateLimitTracker.lastReset > 24 * 60 * 60 * 1000) {
             this.rateLimitTracker.requests = 0;
             this.rateLimitTracker.lastReset = now;
@@ -1101,11 +1116,8 @@ ${contextualInfo}
         if (requestsUsed) requestsUsed.textContent = this.rateLimitTracker.requests;
         
         this.updateUsageBar();
-        
-        // Salvează în localStorage
         localStorage.setItem('groq_usage', JSON.stringify(this.rateLimitTracker));
         
-        // Warning notifications
         if (this.rateLimitTracker.requests === 900) {
             this.showNotification('⚠️ Ai folosit 90% din limita zilnică. Răspunsuri limitate rămase.', 'warning');
         } else if (this.rateLimitTracker.requests >= 1000) {
@@ -1120,7 +1132,6 @@ ${contextualInfo}
         if (usageFill) {
             usageFill.style.width = `${Math.min(percentage, 100)}%`;
             
-            // Color coding
             if (percentage > 80) {
                 usageFill.className = 'usage-fill usage-high';
             } else if (percentage > 50) {
@@ -1132,31 +1143,39 @@ ${contextualInfo}
     }
     
     updateStatus(status) {
-        const statusIndicator = document.getElementById('ai-status');
-        const statusText = document.getElementById('ai-status-text');
-        const statusDot = document.getElementById('status-dot');
-        const btnSubtitle = document.getElementById('ai-btn-subtitle');
-        const statusLabel = document.querySelector('.status-label');
-        
-        // Update all status elements
-        [statusIndicator, statusDot].forEach(el => {
-            if (el) {
-                el.className = el.className.replace(/ai-status-\w+|status-\w+/g, '') + ` ai-status-${status}`;
-            }
-        });
-        
-        const statusMessages = {
-            active: { text: 'Online • Groq AI', btn: 'Click to chat', label: 'Online' },
-            inactive: { text: 'Offline • Setup needed', btn: 'Setup required', label: 'Setup' },
-            error: { text: 'Error • Check API key', btn: 'Fix needed', label: 'Error' },
-            thinking: { text: 'Thinking... • Groq AI', btn: 'Processing', label: 'Thinking' },
-            limited: { text: 'Limited • Daily quota', btn: 'Quota reached', label: 'Limited' }
+        const elements = {
+            'ai-status': status,
+            'status-dot': status,
+            'ai-status-text': {
+                active: 'Online • Groq AI',
+                inactive: 'Offline • Setup needed',
+                error: 'Error • Check API key',
+                thinking: 'Thinking... • Groq AI'
+            }[status],
+            'ai-btn-subtitle': {
+                active: 'Click to chat',
+                inactive: 'Setup required',
+                error: 'Fix needed',
+                thinking: 'Processing'
+            }[status],
+            'status-label': {
+                active: 'Online',
+                inactive: 'Setup',
+                error: 'Error',
+                thinking: 'Thinking'
+            }[status]
         };
         
-        const statusInfo = statusMessages[status] || statusMessages.inactive;
-        if (statusText) statusText.textContent = statusInfo.text;
-        if (btnSubtitle) btnSubtitle.textContent = statusInfo.btn;
-        if (statusLabel) statusLabel.textContent = statusInfo.label;
+        Object.entries(elements).forEach(([id, value]) => {
+            const el = document.getElementById(id);
+            if (el) {
+                if (typeof value === 'string' && (id.includes('text') || id.includes('subtitle') || id.includes('label'))) {
+                    el.textContent = value;
+                } else if (id.includes('status') || id.includes('dot')) {
+                    el.className = el.className.replace(/ai-status-\w+|status-\w+/g, '') + ` ai-status-${status}`;
+                }
+            }
+        });
     }
     
     showNotification(message, type = 'info') {
@@ -1171,8 +1190,8 @@ ${contextualInfo}
         const input = document.getElementById('ai-input');
         const sendBtn = document.getElementById('ai-send');
         
-        if (sendBtn) {
-            sendBtn.disabled = !input?.value.trim() || !this.isActive;
+        if (sendBtn && input) {
+            sendBtn.disabled = !input.value.trim() || !this.isActive;
         }
     }
     
@@ -1236,26 +1255,23 @@ ${contextualInfo}
     
     loadSettings() {
         try {
-            // Load usage tracking
             const savedUsage = localStorage.getItem('groq_usage');
             if (savedUsage) {
                 this.rateLimitTracker = { ...this.rateLimitTracker, ...JSON.parse(savedUsage) };
                 this.updateUsageBar();
             }
             
-            // Load model preference
             const savedModel = localStorage.getItem('groq_model');
             if (savedModel) {
                 const modelSelect = document.getElementById('model-select');
                 if (modelSelect) modelSelect.value = savedModel;
             }
-            
         } catch (error) {
             console.error('Error loading settings:', error);
         }
     }
     
-    // Placeholder implementations pentru funcțiile care lipsesc
+    // Placeholder implementations
     useSuggestion(prompt) {
         const input = document.getElementById('ai-input');
         if (input) {
@@ -1356,7 +1372,7 @@ ${contextualInfo}
     }
     
     updateTypingIndicator() {
-        // Future implementation pentru typing indicators
+        // Future implementation
     }
     
     onModelChange() {
@@ -1375,42 +1391,51 @@ ${contextualInfo}
         }
     }
     
-    updateSmartSuggestions(userMessage, aiResponse) {
-        // Placeholder pentru smart suggestions
-    }
-    
     initializeGameContext() {
-        // Placeholder pentru game context initialization
+        // Placeholder
     }
 }
 
-// Initialize AI Assistant când DOM e ready
+// FIXED: Initialize AI Assistant când DOM e ready - ÎNTOTDEAUNA
 document.addEventListener('DOMContentLoaded', function() {
-    // Verifică dacă nu există deja o instanță
     if (!window.groqAssistant) {
-        window.groqAssistant = new GroqAIAssistant();
-        
-        // Enhanced integration cu game
-        if (window.cometGame) {
-            window.cometGame.aiAssistant = window.groqAssistant;
+        try {
+            window.groqAssistant = new GroqAIAssistant();
             
-            // Hook game events pentru context updates
-            const originalGameUpdate = window.cometGame.update;
-            if (originalGameUpdate) {
-                window.cometGame.update = function() {
-                    originalGameUpdate.call(this);
-                    if (window.groqAssistant) {
-                        window.groqAssistant.updateGameContext();
-                    }
-                };
+            // Enhanced integration cu game
+            if (window.cometGame) {
+                window.cometGame.aiAssistant = window.groqAssistant;
+                
+                const originalGameUpdate = window.cometGame.update;
+                if (originalGameUpdate) {
+                    window.cometGame.update = function() {
+                        originalGameUpdate.call(this);
+                        if (window.groqAssistant) {
+                            window.groqAssistant.updateGameContext();
+                        }
+                    };
+                }
             }
+            
+            console.log('✅ AI Assistant fully initialized and ready');
+        } catch (error) {
+            console.error('❌ AI Assistant initialization failed:', error);
+            
+            // Fallback minim pentru ca butoanele să nu crape
+            window.groqAssistant = {
+                isActive: false,
+                togglePanel() {
+                    console.log('AI Assistant not available');
+                },
+                sendMessage() {
+                    console.log('AI Assistant not available');
+                }
+            };
         }
-        
-        console.log('✅ AI Assistant initialized');
     }
 });
 
-// Enhanced cleanup pentru performance
+// Enhanced cleanup
 window.addEventListener('beforeunload', function() {
     if (window.groqAssistant && window.groqAssistant.conversationHistory.length > 0) {
         localStorage.setItem('groq_conversation', JSON.stringify(window.groqAssistant.conversationHistory));
