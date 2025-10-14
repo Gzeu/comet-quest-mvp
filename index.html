@@ -56,7 +56,7 @@
 
     <div id="game-container">
         <!-- Enhanced Hero Section cu AI Badge -->
-        <header class="hero-section">
+        <header id="invitation" class="hero-section comet-invitation-spotlight">
             <div class="hero-content">
                 <div class="hero-badges">
                     <div class="hero-badge">
@@ -95,7 +95,7 @@
                 </div>
                 
                 <div class="hero-cta">
-                    <a href="https://dub.sh/gXANUT1" target="_blank" class="btn-hero-primary" onclick="trackInvitationClick()">
+                    <a href="https://dub.sh/gXANUT1" target="_blank" class="btn-hero-primary btn-get-invitation" onclick="trackInvitationClick()">
                         🌟 Obține Acces Premium
                         <span class="btn-shine"></span>
                     </a>
@@ -496,7 +496,7 @@
                     </div>
                     <div class="feature-content">
                         <h3>Perfect AI-Browser Synergy</h3>
-                        <p>Experimentează cum tehnologiile AI se integrează într-o experiență coerentă, de la căutare avanzată la asistență personalizată.</p>
+                        <p>Experimentează cum tehnologiile AI se integrează într-o experiență coerentă, de la căutare avansată la asistență personalizată.</p>
                         <ul class="feature-benefits">
                             <li>Tranziție fluidă Browser ↔ Assistant</li>
                             <li>Context partajat între aplicații</li>
@@ -685,7 +685,8 @@
                     comet: '🚀 Redirecționare către Comet Browser Premium...',
                     ultimate: '🎆 Acces Ultimate la tehnologia viitorului...',
                     footer: '🔗 Deschid Comet Browser invitation...',
-                    general: '🌟 Redirecționare către acces premium...'
+                    general: '🌟 Redirecționare către acces premium...',
+                    'quick-action': '🎯 Scroll la secțiunea de invitație Comet Browser!'
                 };
                 
                 this.showNotification(messages[source] || messages.general, 'info');
@@ -808,6 +809,9 @@
         
         // Initialize Enhanced Tracking
         window.enhancedTracking = new EnhancedLocalTracking();
+        
+        // Setup Global Config pentru invite redirect
+        window.COMET_INVITE_URL = 'https://dub.sh/gXANUT1';
         
         // Enhanced Event Handlers
         function trackInvitationClick() {
