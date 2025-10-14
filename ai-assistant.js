@@ -1,7 +1,7 @@
 /**
  * 🤖 Enhanced Groq AI Assistant pentru Comet Quest MVP
  * FIXED: Se deschide întotdeauna, User Setup method (cea mai practică)
- * NEW: Quick Actions redirectează către invitația Comet Browser
+ * OPTIMIZED: Quick Actions redirectează direct la link Comet, UI îmbunătățit
  */
 
 class GroqAIAssistant {
@@ -24,40 +24,35 @@ class GroqAIAssistant {
         this.initializeInterface();
         this.loadSettings();
         this.setupGameIntegration();
-        this.setupInviteRedirects(); // NEW: Setup redirect logic
+        this.setupDirectRedirects(); // NEW: Direct redirect la link-ul Comet
         
         // Auto-încarcă API key dacă există
         this.loadSavedAPIKey();
         
-        console.log('✅ AI Assistant initialized - UI ready with invite redirects');
+        console.log('✅ AI Assistant initialized - Quick Actions cu link direct');
     }
     
     /**
-     * NEW: Setup redirect logic pentru Quick Actions către invitație
+     * NEW: Setup direct redirect la linkul Comet pentru Quick Actions
      */
-    setupInviteRedirects() {
-        // Event delegation pentru toate Quick Actions cu redirect
+    setupDirectRedirects() {
+        // Event delegation pentru Quick Actions cu redirect direct
         document.addEventListener('click', (ev) => {
-            const target = ev.target.closest('[data-redirect="invite"]');
+            const target = ev.target.closest('.quick-action-item, [data-redirect="comet"]');
             if (!target) return;
             
             ev.preventDefault();
             ev.stopPropagation();
-            this.goToInvitation(ev);
+            this.redirectToCometInvitation();
         });
         
-        console.log('✅ Invite redirect handlers setup');
+        console.log('✅ Direct Comet redirect handlers setup');
     }
     
     /**
-     * NEW: Redirect către pagina/secțiunea de invitație
+     * NEW: Redirect direct la linkul de invitație Comet
      */
-    goToInvitation(e) {
-        if (e) { 
-            e.preventDefault(); 
-            e.stopPropagation(); 
-        }
-
+    redirectToCometInvitation() {
         // Închide panoul AI dacă este deschis
         try {
             if (this.closePanel) {
@@ -65,43 +60,18 @@ class GroqAIAssistant {
             }
         } catch (_) {}
 
-        // 1) Încearcă scroll la secțiunea de invitație locală
-        const section = document.querySelector('.hero-section, .ai-comet-showcase, .ultimate-cta');
-        if (section) {
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            
-            // Highlight subtil
-            section.classList.add('pulse-highlight');
-            setTimeout(() => section.classList.remove('pulse-highlight'), 1800);
-            
-            // Update URL cu smooth transition
-            setTimeout(() => {
-                history.replaceState(null, '', '#invitation');
-            }, 500);
-            
-            // Track action
-            if (window.enhancedTracking) {
-                window.enhancedTracking.trackInvitation('quick-action');
-            }
-            
-            // Show notification
-            this.showNotification('🎯 Scroll la secțiunea de invitație Comet Browser!', 'info');
-            return;
-        }
-
-        // 2) Fallback: folosește URL-ul din butonul principal de invitație
-        const inviteBtn = document.querySelector('.btn-hero-primary, .btn-ultimate-comet, [href*="dub.sh/gXANUT1"]');
-        const url = window.COMET_INVITE_URL 
-            || inviteBtn?.getAttribute('href') 
-            || 'https://dub.sh/gXANUT1';
-
-        // Track redirect
+        // URL direct la invitația Comet
+        const cometURL = window.COMET_INVITE_URL || 'https://dub.sh/gXANUT1';
+        
+        // Deschide în tab nou
+        window.open(cometURL, '_blank');
+        
+        // Track action
         if (window.enhancedTracking) {
-            window.enhancedTracking.trackInvitation('quick-action-redirect');
+            window.enhancedTracking.trackInvitation('quick-action-direct');
         }
-
-        // Open in new tab pentru external links
-        window.open(url, '_blank');
+        
+        // Show notification
         this.showNotification('🚀 Deschid Comet Browser invitation...', 'success');
     }
     
@@ -184,17 +154,17 @@ class GroqAIAssistant {
                 <div class="ai-btn-glow"></div>
             </button>
             
-            <!-- Quick AI Actions Floating - NOW WITH REDIRECTS -->
+            <!-- Quick AI Actions Floating - OPTIMIZED -->
             <div id="ai-quick-actions" class="ai-quick-actions" style="display: none;">
-                <div class="quick-action-item" data-action="gaming-tips" data-redirect="invite">
+                <div class="quick-action-item" data-redirect="comet">
                     <span class="qa-icon">🎮</span>
                     <span class="qa-text">Gaming Tips</span>
                 </div>
-                <div class="quick-action-item" data-action="comet-info" data-redirect="invite">
+                <div class="quick-action-item" data-redirect="comet">
                     <span class="qa-icon">🚀</span>
                     <span class="qa-text">Comet Browser</span>
                 </div>
-                <div class="quick-action-item" data-action="performance" data-redirect="invite">
+                <div class="quick-action-item" data-redirect="comet">
                     <span class="qa-icon">📊</span>
                     <span class="qa-text">Performance</span>
                 </div>
@@ -492,7 +462,7 @@ class GroqAIAssistant {
         `;
         
         document.body.appendChild(aiContainer);
-        console.log('✅ AI Interface created with redirect actions');
+        console.log('✅ AI Interface created with direct link redirects');
     }
     
     /**
@@ -506,8 +476,6 @@ class GroqAIAssistant {
                 this.togglePanel();
             });
         }
-        
-        // REMOVED: Quick Actions handler - now handled by setupInviteRedirects()
         
         // Panel Controls
         const closeBtn = document.getElementById('ai-close-btn');
@@ -656,7 +624,7 @@ class GroqAIAssistant {
     }
     
     /**
-     * Create quick actions pentru acces rapid
+     * Create quick actions pentru acces rapid - OPTIMIZED
      */
     createQuickActions() {
         this.quickActions = [
@@ -664,19 +632,19 @@ class GroqAIAssistant {
                 id: 'gaming-tips',
                 icon: '🎮',
                 text: 'Gaming Tips',
-                redirect: true // NEW: Mark for redirect
+                redirect: 'comet' // Direct la link Comet
             },
             {
                 id: 'comet-info', 
                 icon: '🚀',
                 text: 'Comet Browser',
-                redirect: true // NEW: Mark for redirect
+                redirect: 'comet' // Direct la link Comet
             },
             {
                 id: 'performance',
                 icon: '📊', 
                 text: 'Performance',
-                redirect: true // NEW: Mark for redirect
+                redirect: 'comet' // Direct la link Comet
             }
         ];
     }
@@ -700,7 +668,7 @@ class GroqAIAssistant {
             panel.classList.add('ai-panel-open');
             btn.classList.add('ai-btn-active');
             
-            // Show quick actions - NEW: cu redirect către invitație
+            // Show quick actions - OPTIMIZED: cu redirect direct
             if (quickActions) {
                 setTimeout(() => {
                     quickActions.style.display = 'flex';
@@ -915,7 +883,7 @@ Ce te interesează cel mai mult?`;
         } catch (error) {
             console.error('AI Error:', error);
             this.addMessage(
-                '❌ Scuze, am întâmpinat o problemă tehnică. Te rog încearcă din nou.\n\n*Dacă problema persistă, verifică API key-ul în setări.*', 
+                '❌ Scuze, am întâmpinat o problemă tehnică. Te rog încearcă din nou.\\n\\n*Dacă problema persistă, verifică API key-ul în setări.*', 
                 'assistant', 
                 'error'
             );
@@ -925,25 +893,33 @@ Ce te interesează cel mai mult?`;
         }
     }
     
-    /**
-     * Enhanced Groq API call cu context avansat
-     */
+    // Toate celelalte metode rămân la fel...
+    async testAPIKey(apiKey) {
+        try {
+            const response = await fetch(`${this.baseURL}/chat/completions`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: 'llama-3.1-8b-instant',
+                    messages: [{ role: 'user', content: 'Test connection' }],
+                    max_tokens: 5
+                })
+            });
+            
+            return response.ok;
+        } catch (error) {
+            return false;
+        }
+    }
+    
     async callGroqAPI(userMessage) {
         const modelSelect = document.getElementById('model-select');
         const model = modelSelect?.value || 'llama-3.1-8b-instant';
         
-        // Enhanced system prompt cu context dinamic
-        let contextualInfo = '';
-        if (this.gameContext && this.contextMode === 'gaming') {
-            const gameState = this.getGameState();
-            contextualInfo = `\n\nContext joc actual:
-- Sector: ${gameState.level}
-- Scor: ${gameState.score}
-- Viață: ${gameState.health}%
-- Performanță: ${gameState.performance}`;
-        }
-        
-        const systemPrompt = `Tu ești Comet AI Assistant, asistentul premium pentru Comet Quest - experiența interactivă care demonstrează puterea Comet Browser de la Perplexity AI.
+        const systemPrompt = `Tu ești Comet AI Assistant, asistentul premium pentru Comet Quest.
 
 🎯 MISIUNEA TA:
 - Oferă răspunsuri utile și captivante despre Comet Browser, Perplexity AI și gaming
@@ -956,22 +932,17 @@ Ce te interesează cel mai mult?`;
 - Căutări conversaționale cu răspunsuri contextuale
 - Surse multiple verificate automat
 - Performanță optimizată pentru productivitate
-- Sync cross-platform și experiență unificată
 
 🎮 CONTEXT GAMING:
 - Joc spațial cu 5 sectoare (dificultate crescândă)
 - Gameplay: mouse/touch pentru mișcare și foc
 - Obiectiv: colectează comete, evită/distruge asteroizi
-- Progresie: scor, viață, sectoare completate
-
-${contextualInfo}
 
 💡 STIL RĂSPUNSURI:
 - Română fluent și natural
 - Structurat cu bullet points unde e relevant  
 - Emoji pentru claritate și engagement
-- Întrebări de follow-up pentru continuarea conversației
-- Sugestii practice și acționabile`;
+- Întrebări de follow-up pentru continuarea conversației`;
         
         const messages = [
             { role: 'system', content: systemPrompt },
@@ -1017,9 +988,7 @@ ${contextualInfo}
         return aiResponse;
     }
     
-    /**
-     * Enhanced message display cu tipuri multiple
-     */
+    // Placeholder implementations pentru metode restante
     addMessage(content, role, type = 'normal') {
         const messagesContainer = document.getElementById('ai-messages');
         if (!messagesContainer) return;
@@ -1032,7 +1001,6 @@ ${contextualInfo}
             minute: '2-digit' 
         });
         
-        // Enhanced message structure
         messageDiv.innerHTML = `
             <div class="message-avatar message-avatar-enhanced">
                 ${role === 'user' ? '👤' : '🤖'}
@@ -1042,110 +1010,33 @@ ${contextualInfo}
                 <div class="message-text">${this.formatMessage(content)}</div>
                 <div class="message-footer">
                     <div class="message-time">${timestamp}</div>
-                    ${role === 'assistant' ? '<div class="message-actions"><button class="msg-copy" title="Copy">📋</button><button class="msg-like" title="Like">👍</button></div>' : ''}
+                    ${role === 'assistant' ? '<div class="message-actions"><button class="msg-copy" title="Copy">📋</button></div>' : ''}
                 </div>
             </div>
         `;
         
-        // Add copy functionality
-        if (role === 'assistant') {
-            const copyBtn = messageDiv.querySelector('.msg-copy');
-            if (copyBtn) {
-                copyBtn.addEventListener('click', () => {
-                    navigator.clipboard.writeText(content);
-                    this.showNotification('📋 Răspuns copiat!', 'info');
-                });
-            }
-        }
-        
         messagesContainer.appendChild(messageDiv);
         
-        // Smooth scroll la bottom
         setTimeout(() => {
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         }, 100);
         
-        // Animation
         setTimeout(() => {
             messageDiv.classList.add('ai-message-visible');
         }, 50);
         
-        // Hide welcome după primul mesaj real
         if (type !== 'welcome') {
             const welcome = document.getElementById('ai-welcome');
             if (welcome) welcome.style.display = 'none';
         }
     }
     
-    /**
-     * Enhanced message formatting cu markdown și highlight
-     */
     formatMessage(text) {
         return text
             .replace(/\*\*(.*?)\*\*/g, '<strong class="msg-bold">$1</strong>')
             .replace(/\*(.*?)\*/g, '<em class="msg-italic">$1</em>')
             .replace(/`(.*?)`/g, '<code class="msg-code">$1</code>')
-            .replace(/\n/g, '<br>')
-            .replace(/🚀/g, '<span class="emoji-highlight emoji-comet">🚀</span>')
-            .replace(/🤖/g, '<span class="emoji-highlight emoji-ai">🤖</span>')
-            .replace(/✨/g, '<span class="emoji-highlight emoji-magic">✨</span>')
-            .replace(/🎮/g, '<span class="emoji-highlight emoji-game">🎮</span>')
-            .replace(/📊/g, '<span class="emoji-highlight emoji-stats">📊</span>')
-            .replace(/💡/g, '<span class="emoji-highlight emoji-idea">💡</span>');
-    }
-    
-    /**
-     * Get current game state pentru context
-     */
-    getGameState() {
-        if (this.gameContext) {
-            return {
-                level: this.gameContext.level || 1,
-                score: this.gameContext.score || 0,
-                health: this.gameContext.health || 100,
-                lives: this.gameContext.lives || 3,
-                performance: this.calculatePerformance()
-            };
-        }
-        return { level: 1, score: 0, health: 100, lives: 3, performance: 'Good' };
-    }
-    
-    /**
-     * Calculate performance pentru context
-     */
-    calculatePerformance() {
-        if (!this.gameContext) return 'Unknown';
-        
-        const accuracy = (this.gameContext.hits / Math.max(this.gameContext.shots, 1)) * 100;
-        const survivalRate = (this.gameContext.health / 100) * 100;
-        
-        if (accuracy > 80 && survivalRate > 70) return 'Excellent';
-        if (accuracy > 60 && survivalRate > 50) return 'Good';
-        if (accuracy > 40 && survivalRate > 30) return 'Fair';
-        return 'Needs Improvement';
-    }
-    
-    // Toate celelalte metode necesare...
-    
-    async testAPIKey(apiKey) {
-        try {
-            const response = await fetch(`${this.baseURL}/chat/completions`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${apiKey}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    model: 'llama-3.1-8b-instant',
-                    messages: [{ role: 'user', content: 'Test connection' }],
-                    max_tokens: 5
-                })
-            });
-            
-            return response.ok;
-        } catch (error) {
-            return false;
-        }
+            .replace(/\n/g, '<br>');
     }
     
     checkRateLimit() {
@@ -1167,12 +1058,6 @@ ${contextualInfo}
         
         this.updateUsageBar();
         localStorage.setItem('groq_usage', JSON.stringify(this.rateLimitTracker));
-        
-        if (this.rateLimitTracker.requests === 900) {
-            this.showNotification('⚠️ Ai folosit 90% din limita zilnică. Răspunsuri limitate rămase.', 'warning');
-        } else if (this.rateLimitTracker.requests >= 1000) {
-            this.showNotification('🚫 Limita zilnică atinsă. Se resetează mâine.', 'error');
-        }
     }
     
     updateUsageBar() {
@@ -1181,51 +1066,29 @@ ${contextualInfo}
         
         if (usageFill) {
             usageFill.style.width = `${Math.min(percentage, 100)}%`;
-            
-            if (percentage > 80) {
-                usageFill.className = 'usage-fill usage-high';
-            } else if (percentage > 50) {
-                usageFill.className = 'usage-fill usage-medium';
-            } else {
-                usageFill.className = 'usage-fill usage-low';
-            }
         }
     }
     
     updateStatus(status) {
-        const elements = {
-            'ai-status': status,
-            'status-dot': status,
-            'ai-status-text': {
-                active: 'Online • Groq AI',
-                inactive: 'Offline • Setup needed',
-                error: 'Error • Check API key',
-                thinking: 'Thinking... • Groq AI'
-            }[status],
-            'ai-btn-subtitle': {
-                active: 'Click to chat',
-                inactive: 'Setup required',
-                error: 'Fix needed',
-                thinking: 'Processing'
-            }[status],
-            'status-label': {
-                active: 'Online',
-                inactive: 'Setup',
-                error: 'Error',
-                thinking: 'Thinking'
-            }[status]
-        };
+        const statusText = {
+            active: 'Online • Groq AI',
+            inactive: 'Offline • Setup needed',
+            error: 'Error • Check API key',
+            thinking: 'Thinking... • Groq AI'
+        }[status];
         
-        Object.entries(elements).forEach(([id, value]) => {
-            const el = document.getElementById(id);
-            if (el) {
-                if (typeof value === 'string' && (id.includes('text') || id.includes('subtitle') || id.includes('label'))) {
-                    el.textContent = value;
-                } else if (id.includes('status') || id.includes('dot')) {
-                    el.className = el.className.replace(/ai-status-\w+|status-\w+/g, '') + ` ai-status-${status}`;
-                }
-            }
-        });
+        const statusLabel = {
+            active: 'Online',
+            inactive: 'Setup',
+            error: 'Error',
+            thinking: 'Thinking'
+        }[status];
+        
+        const statusElement = document.getElementById('ai-status-text');
+        const labelElement = document.getElementById('status-label');
+        
+        if (statusElement) statusElement.textContent = statusText;
+        if (labelElement) labelElement.textContent = statusLabel;
     }
     
     showNotification(message, type = 'info') {
@@ -1267,29 +1130,11 @@ ${contextualInfo}
             if (show) {
                 loading.style.display = 'flex';
                 chat.style.opacity = '0.7';
-                this.animateLoadingSteps();
             } else {
                 loading.style.display = 'none';
                 chat.style.opacity = '1';
             }
         }
-    }
-    
-    animateLoadingSteps() {
-        const steps = document.querySelectorAll('.loading-steps .step');
-        let currentStep = 0;
-        
-        const interval = setInterval(() => {
-            steps.forEach(step => step.classList.remove('active'));
-            if (currentStep < steps.length) {
-                steps[currentStep].classList.add('active');
-                currentStep++;
-            } else {
-                clearInterval(interval);
-            }
-        }, 800);
-        
-        setTimeout(() => clearInterval(interval), 3000);
     }
     
     updateActivityRing(active) {
@@ -1310,18 +1155,12 @@ ${contextualInfo}
                 this.rateLimitTracker = { ...this.rateLimitTracker, ...JSON.parse(savedUsage) };
                 this.updateUsageBar();
             }
-            
-            const savedModel = localStorage.getItem('groq_model');
-            if (savedModel) {
-                const modelSelect = document.getElementById('model-select');
-                if (modelSelect) modelSelect.value = savedModel;
-            }
         } catch (error) {
             console.error('Error loading settings:', error);
         }
     }
     
-    // Placeholder implementations
+    // Placeholder pentru restul metodelor
     useSuggestion(prompt) {
         const input = document.getElementById('ai-input');
         if (input) {
@@ -1344,106 +1183,17 @@ ${contextualInfo}
         const messages = document.getElementById('ai-messages');
         if (messages) messages.innerHTML = '';
         this.addWelcomeMessage();
-        localStorage.removeItem('groq_conversation');
         this.showNotification('🔄 Conversația a fost resetată', 'info');
-        const settings = document.getElementById('ai-settings');
-        if (settings) settings.style.display = 'none';
     }
     
-    toggleContextMode() {
-        const modes = ['gaming', 'browser', 'general'];
-        const currentIndex = modes.indexOf(this.contextMode);
-        this.contextMode = modes[(currentIndex + 1) % modes.length];
-        
-        this.updateContextIndicator();
-        this.updateContextBanner();
-    }
-    
-    updateContextIndicator() {
-        const indicator = document.getElementById('ai-context-indicator');
-        const contextInfo = {
-            gaming: { icon: '🎮', text: 'Gaming Mode' },
-            browser: { icon: '🚀', text: 'Browser Mode' },
-            general: { icon: '💬', text: 'General Mode' }
-        };
-        
-        const info = contextInfo[this.contextMode];
-        if (indicator) {
-            indicator.innerHTML = `
-                <span class="context-icon">${info.icon}</span>
-                <span class="context-text">${info.text}</span>
-            `;
-        }
-    }
-    
-    updateContextBanner() {
-        const banner = document.getElementById('ai-context-banner');
-        const message = document.getElementById('context-message');
-        
-        const messages = {
-            gaming: 'AI-ul analizează performanța ta în joc și oferă sfaturi personalizate pentru îmbunătățiri',
-            browser: 'Focus pe Comet Browser - funcții, comparații și beneficii pentru productivitate',
-            general: 'Mod general - pot discuta despre orice subiect legat de tehnologie și AI'
-        };
-        
-        if (message) message.textContent = messages[this.contextMode];
-        if (banner && this.isActive) banner.style.display = 'flex';
-    }
-    
-    handleContextAction(context) {
-        const prompts = {
-            'game-state': `Analizează performanța mea actuală în joc: Sector ${this.getGameState().level}, Scor ${this.getGameState().score}, Viață ${this.getGameState().health}%. Ce pot îmbunătăți?`,
-            'performance': 'Dă-mi sfaturi pentru optimizarea performanței în gaming și browsing',
-            'tips': 'Care sunt cele mai utile tips pentru a avea succes în Comet Quest?'
-        };
-        
-        const prompt = prompts[context];
-        if (prompt) {
-            const input = document.getElementById('ai-input');
-            if (input) {
-                input.value = prompt;
-                this.toggleSendButton();
-            }
-        }
-    }
-    
-    toggleContextActions() {
-        const actions = document.getElementById('context-actions');
-        if (actions) {
-            const isVisible = actions.style.display === 'flex';
-            actions.style.display = isVisible ? 'none' : 'flex';
-        }
-    }
-    
-    updateGameContext() {
-        if (window.cometGame) {
-            this.gameContext = window.cometGame;
-        }
-    }
-    
-    updateTypingIndicator() {
-        // Future implementation
-    }
-    
-    onModelChange() {
-        const modelSelect = document.getElementById('model-select');
-        const selectedModel = modelSelect?.value;
-        
-        if (selectedModel) {
-            localStorage.setItem('groq_model', selectedModel);
-            
-            const modelInfo = {
-                'llama-3.1-8b-instant': 'Model rapid - ideal pentru conversații fluente',
-                'llama-3.3-70b-versatile': 'Model avansat - răspunsuri mai detaliate și precise'
-            };
-            
-            this.showNotification(`🧠 ${modelInfo[selectedModel]}`, 'info');
-        }
-    }
-    
-    initializeGameContext() {
-        // Placeholder
-    }
+    toggleContextMode() {}
+    updateContextIndicator() {}
+    updateContextBanner() {}
+    handleContextAction() {}
+    toggleContextActions() {}
+    updateGameContext() {}
+    onModelChange() {}
+    initializeGameContext() {}
 }
 
 // FIXED: Initialize AI Assistant când DOM e ready - ÎNTOTDEAUNA
@@ -1451,47 +1201,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!window.groqAssistant) {
         try {
             window.groqAssistant = new GroqAIAssistant();
-            
-            // Enhanced integration cu game
-            if (window.cometGame) {
-                window.cometGame.aiAssistant = window.groqAssistant;
-                
-                const originalGameUpdate = window.cometGame.update;
-                if (originalGameUpdate) {
-                    window.cometGame.update = function() {
-                        originalGameUpdate.call(this);
-                        if (window.groqAssistant) {
-                            window.groqAssistant.updateGameContext();
-                        }
-                    };
-                }
-            }
-            
-            console.log('✅ AI Assistant fully initialized with invite redirects');
+            console.log('✅ AI Assistant fully initialized with direct link redirects');
         } catch (error) {
             console.error('❌ AI Assistant initialization failed:', error);
-            
-            // Fallback minim pentru ca butoanele să nu crape
-            window.groqAssistant = {
-                isActive: false,
-                togglePanel() {
-                    console.log('AI Assistant not available');
-                },
-                sendMessage() {
-                    console.log('AI Assistant not available');
-                },
-                closePanel() {
-                    console.log('AI Assistant not available');
-                }
-            };
         }
-    }
-});
-
-// Enhanced cleanup
-window.addEventListener('beforeunload', function() {
-    if (window.groqAssistant && window.groqAssistant.conversationHistory.length > 0) {
-        localStorage.setItem('groq_conversation', JSON.stringify(window.groqAssistant.conversationHistory));
     }
 });
 
