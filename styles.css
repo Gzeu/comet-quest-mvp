@@ -2,12 +2,15 @@
     --primary-color: #6366f1;
     --secondary-color: #8b5cf6;
     --accent-color: #f59e0b;
+    --comet-gold: #fbbf24;
+    --comet-blue: #3b82f6;
     --bg-dark: #0f172a;
     --bg-card: #1e293b;
     --text-light: #f1f5f9;
     --text-muted: #94a3b8;
     --linkedin-blue: #0077b5;
     --success-green: #10b981;
+    --prize-gradient: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
 }
 
 * {
@@ -48,11 +51,177 @@ body {
     text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
 }
 
-.game-header p {
-    font-size: 1.2rem;
+.hero-text {
+    font-size: 1.3rem;
     color: var(--text-muted);
-    max-width: 600px;
-    margin: 0 auto;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+}
+
+.hero-text strong {
+    color: var(--comet-gold);
+    font-weight: 700;
+}
+
+/* Prize Showcase */
+.prize-showcase {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin: 30px 0;
+    align-items: start;
+}
+
+.prize-card {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05));
+    border: 2px solid var(--comet-gold);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+}
+
+.prize-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+    animation: rotate 10s linear infinite;
+}
+
+.prize-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.prize-card h3 {
+    color: var(--comet-gold);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.prize-card p {
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.prize-details {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.prize-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--prize-gradient);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.prize-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+}
+
+.badge-collection {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.badge-collection h4 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.badge-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+    border-radius: 12px;
+    border: 1px solid var(--primary-color);
+}
+
+.badge-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.badge-name {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+/* Game Status */
+.game-status {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.mission-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mission-label {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mission-text {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--prize-gradient);
+    transition: width 0.5s ease;
+    border-radius: 4px;
 }
 
 .main-game-area {
@@ -73,16 +242,27 @@ body {
 
 .game-controls {
     display: flex;
-    gap: 20px;
+    gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
+    margin-bottom: 15px;
 }
 
-.btn-primary, .btn-linkedin {
-    padding: 12px 30px;
+.game-tips {
+    max-width: 600px;
+    text-align: center;
+    padding: 15px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--comet-gold);
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.btn-primary, .btn-linkedin, .btn-comet, .btn-share {
+    padding: 12px 24px;
     border: none;
     border-radius: 8px;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -100,9 +280,16 @@ body {
     box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
 }
 
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+.btn-comet {
+    background: var(--prize-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+}
+
+.btn-share {
+    background: linear-gradient(135deg, var(--success-green), #059669);
+    color: white;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
 }
 
 .btn-linkedin {
@@ -111,11 +298,12 @@ body {
     box-shadow: 0 4px 15px rgba(0, 119, 181, 0.4);
 }
 
-.btn-linkedin:hover {
+.btn-primary:hover, .btn-comet:hover, .btn-share:hover, .btn-linkedin:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 119, 181, 0.6);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
 }
 
+/* Stats Panel */
 .stats-panel {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -141,18 +329,65 @@ body {
     gap: 8px;
 }
 
-.player-stats p {
-    margin-bottom: 8px;
-    font-size: 1.1rem;
+.stat-item {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.1);
 }
 
-.player-stats span {
+.stat-label {
+    color: var(--text-muted);
+}
+
+.stat-value {
     color: var(--success-green);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.stat-badge {
+    background: var(--prize-gradient);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
     font-weight: 600;
 }
 
+.qualification-status {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.qualification-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.qual-icon {
+    font-size: 1.2rem;
+}
+
+.prize-status {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--prize-gradient);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.prize-achieved {
+    color: white;
+    font-weight: 600;
+}
+
+/* Leaderboard */
 #leaderboardList {
     display: flex;
     flex-direction: column;
@@ -160,9 +395,10 @@ body {
 }
 
 .leader-item {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
     align-items: center;
+    gap: 15px;
     padding: 12px 15px;
     background: rgba(99, 102, 241, 0.1);
     border-radius: 8px;
@@ -175,6 +411,11 @@ body {
     transform: translateX(5px);
 }
 
+.leader-item.featured {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.1));
+    border-color: var(--comet-gold);
+}
+
 .rank {
     font-weight: 700;
     color: var(--accent-color);
@@ -182,9 +423,8 @@ body {
 }
 
 .name {
-    flex: 1;
-    margin-left: 15px;
     color: var(--text-light);
+    font-weight: 500;
 }
 
 .score {
@@ -192,52 +432,199 @@ body {
     color: var(--success-green);
 }
 
-.demo-embed {
-    background: var(--bg-card);
-    border-radius: 12px;
-    padding: 25px;
-    border: 1px solid rgba(99, 102, 241, 0.2);
-    margin-bottom: 30px;
-    animation: fadeInUp 0.8s ease-out 0.6s both;
+.status {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--comet-gold);
+    color: var(--bg-dark);
+    font-weight: 600;
 }
 
-.demo-embed h3 {
-    color: var(--accent-color);
-    margin-bottom: 15px;
+.leaderboard-footer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(99, 102, 241, 0.2);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--comet-gold);
+}
+
+/* Achievement Modal */
+.achievement-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
 }
 
-.demo-embed iframe {
-    border-radius: 8px;
-    border: 1px solid rgba(99, 102, 241, 0.3);
-}
-
-.game-footer {
+.achievement-content {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--comet-gold);
     text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: achievementPop 0.5s ease-out;
+}
+
+.achievement-header {
+    margin-bottom: 20px;
+}
+
+.achievement-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.achievement-header h2 {
+    color: var(--comet-gold);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.achievement-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding: 20px;
+    background: var(--prize-gradient);
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.achievement-badge .badge-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.achievement-badge .badge-name {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.achievement-description {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.prize-notification {
+    background: var(--prize-gradient);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    color: white;
+}
+
+.claim-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 24px;
+    background: white;
+    color: var(--bg-dark);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.claim-btn:hover {
+    transform: scale(1.05);
+}
+
+.close-achievement {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-achievement:hover {
+    background: var(--secondary-color);
+}
+
+/* Footer */
+.game-footer {
     border-top: 1px solid rgba(99, 102, 241, 0.2);
     animation: fadeIn 1s ease-out 0.8s both;
 }
 
-.game-footer p {
-    margin-bottom: 5px;
-    color: var(--text-muted);
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    padding: 40px 0 20px;
 }
 
-.game-footer a {
+.footer-section h4 {
+    color: var(--comet-gold);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer-section p {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.footer-section a {
+    display: block;
     color: var(--primary-color);
     text-decoration: none;
-    font-weight: 500;
+    margin-bottom: 8px;
     transition: color 0.3s ease;
 }
 
-.game-footer a:hover {
-    color: var(--accent-color);
+.footer-section a:hover {
+    color: var(--comet-gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(99, 102, 241, 0.1);
+    color: var(--text-muted);
+}
+
+.footer-bottom a {
+    color: var(--primary-color);
+    text-decoration: none;
 }
 
 /* Animations */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes achievementPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
 @keyframes fadeInDown {
     from {
         opacity: 0;
@@ -261,18 +648,30 @@ body {
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+    .prize-showcase {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
 @media (max-width: 768px) {
     .game-header h1 {
         font-size: 2.5rem;
+    }
+    
+    .hero-text {
+        font-size: 1.1rem;
     }
     
     #gameCanvas {
@@ -291,10 +690,18 @@ body {
         align-items: center;
     }
     
-    .btn-primary, .btn-linkedin {
+    .btn-primary, .btn-linkedin, .btn-comet, .btn-share {
         width: 100%;
-        max-width: 250px;
+        max-width: 280px;
         justify-content: center;
+    }
+    
+    .prize-card {
+        padding: 20px;
+    }
+    
+    .achievement-content {
+        padding: 30px 20px;
     }
 }
 
@@ -315,12 +722,12 @@ body::before {
 }
 
 /* Glowing effects */
-.btn-primary, .btn-linkedin {
+.btn-primary, .btn-linkedin, .btn-comet, .btn-share {
     position: relative;
     overflow: hidden;
 }
 
-.btn-primary::before, .btn-linkedin::before {
+.btn-primary::before, .btn-linkedin::before, .btn-comet::before, .btn-share::before {
     content: '';
     position: absolute;
     top: 0;
@@ -331,6 +738,6 @@ body::before {
     transition: left 0.5s;
 }
 
-.btn-primary:hover::before, .btn-linkedin:hover::before {
+.btn-primary:hover::before, .btn-linkedin:hover::before, .btn-comet:hover::before, .btn-share:hover::before {
     left: 100%;
 }
