@@ -3,163 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comet Quest 🚀 - Câștigă Invitația la Comet Browser</title>
+    <title>Comet Quest 🚀 - Obține Invitația la Comet Browser</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/@dub/analytics@latest/dist/index.js"></script>
 </head>
 <body>
     <div id="game-container">
         <header class="game-header">
-            <h1>🚀 Comet Quest - Explorează Galaxia Cunoașterii</h1>
-            <p class="hero-text">Devino Explorator Cosmic și <strong>câștigă invitația exclusivă la Comet Browser</strong> de la Perplexity!</p>
+            <h1>🚀 Comet Quest - Colectează Informații</h1>
+            <p class="hero-text">Pilotează racheta și <strong>colectează informații</strong> pentru a obține <strong>invitația directă la Comet Browser</strong>!</p>
             
-            <div class="prize-showcase">
-                <div class="prize-card">
-                    <div class="prize-icon">🎯</div>
-                    <h3>MARELE PREMIU</h3>
-                    <p><strong>Invitație Exclusivă la Comet Browser</strong></p>
-                    <p class="prize-details">Accesul timpuriu la viitorul căutării cu AI</p>
-                    <a href="https://dub.sh/gXANUT1" target="_blank" class="prize-link">Vezi Comet Browser →</a>
-                </div>
-                
-                <div class="badge-collection">
-                    <h4>🏆 Obține Badge-ul de Explorator:</h4>
-                    <div class="badge-preview" id="earnedBadge">
-                        <div class="badge-icon">🌌</div>
-                        <span class="badge-name">Cosmic Explorer</span>
+            <div class="invitation-card">
+                <div class="invitation-content">
+                    <div class="invitation-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/comet_invites/hLHW3RFmhezpdOqJNYQNs_7278c1c0e5b84ccaa65d202af483cfa8_ftzcbr.png" alt="Comet Browser Invitation" />
+                    </div>
+                    <div class="invitation-text">
+                        <h3>🎯 Invitația ta la Comet Browser</h3>
+                        <p>Felicitări! Ai primit accesul la Comet Browser de la Perplexity.</p>
+                        <a href="https://dub.sh/gXANUT1" target="_blank" class="claim-btn">🚀 Accesează Comet Browser</a>
                     </div>
                 </div>
             </div>
         </header>
 
         <div class="main-game-area">
-            <div class="game-status">
-                <div class="mission-info">
-                    <span class="mission-label">MISIUNE ACTIVĂ:</span>
-                    <span class="mission-text" id="currentMission">Colectează 5 comete pentru primul badge!</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="missionProgress"></div>
-                </div>
+            <div class="game-info">
+                <h3>🎮 Pilotează Racheta Comet</h3>
+                <p>Mișcă mouse-ul pentru a controla racheta și colectează informațiile din spațiu!</p>
             </div>
             
             <canvas id="gameCanvas" width="800" height="400"></canvas>
             
             <div class="game-controls">
-                <button id="playBtn" class="btn-primary">🚀 Începe Explorarea</button>
-                <button id="inviteBtn" class="btn-comet" style="display: none;">🎯 Câștigă Invitația Comet</button>
-                <button id="shareBtn" class="btn-share" style="display: none;">📢 Distribuie Realizarea</button>
+                <button id="playBtn" class="btn-primary">🚀 Începe Colectarea</button>
+                <button id="shareBtn" class="btn-share">📤 Distribuie Invitația</button>
             </div>
             
-            <div class="game-tips">
-                <p><strong>💡 Cum să câștigi:</strong> Colectează comete, invite prieteni și devino Explorator Cosmic pentru invitația la Comet Browser!</p>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Informații Colectate:</span>
+                    <span class="stat-value" id="playerScore">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Prieteni Invitați:</span>
+                    <span class="stat-value" id="referralCount">0</span>
+                </div>
             </div>
         </div>
 
-        <div class="stats-panel">
-            <div class="player-stats">
-                <h3>🎯 Progresul Tău</h3>
-                <div class="stat-item">
-                    <span class="stat-label">Puncte Cosmic:</span>
-                    <span class="stat-value" id="playerScore">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Exploratori Invitați:</span>
-                    <span class="stat-value" id="referralCount">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Rang Cosmic:</span>
-                    <span class="stat-badge" id="playerBadge">Rookie Pilot</span>
-                </div>
-                <div class="qualification-status">
-                    <div class="qualification-item">
-                        <span class="qual-icon" id="scoreQual">⭕</span>
-                        <span>Punctaj 500+ (pentru Cosmic Explorer)</span>
+        <div class="info-section">
+            <div class="about-comet">
+                <h3>🌌 Despre Comet Browser</h3>
+                <p>Comet Browser este următoarea generație de căutare cu AI de la Perplexity. Explorează galaxia informației cu tehnologie avansată de inteligență artificială.</p>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🔍</span>
+                        <span>Căutare AI Avansată</span>
                     </div>
-                    <div class="qualification-item">
-                        <span class="qual-icon" id="inviteQual">⭕</span>
-                        <span>3+ prieteni invitați</span>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Răspunsuri Instantanee</span>
                     </div>
-                    <div class="prize-status" id="prizeStatus" style="display: none;">
-                        <div class="prize-achieved">
-                            <span class="prize-icon">🎉</span>
-                            <strong>FELICITĂRI! Ai câștigat invitația la Comet Browser!</strong>
-                        </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌐</span>
+                        <span>Acces Prioritar</span>
                     </div>
                 </div>
             </div>
-
+            
             <div class="leaderboard">
-                <h3>🌟 Top Exploratori Cosmici</h3>
+                <h3>🏆 Top Colectori de Informații</h3>
                 <div id="leaderboardList">
-                    <div class="leader-item featured">
+                    <div class="leader-item">
                         <span class="rank">#1</span>
-                        <span class="name">🌌 Universe Master</span>
+                        <span class="name">🌌 Explorator Cosmic</span>
                         <span class="score">2,450</span>
-                        <span class="status">🎯 Invitat Comet</span>
                     </div>
                     <div class="leader-item">
                         <span class="rank">#2</span>
-                        <span class="name">⭐ Galaxy Navigator</span>
+                        <span class="name">⭐ Navigator Galactic</span>
                         <span class="score">1,890</span>
-                        <span class="status">🎯 Invitat Comet</span>
                     </div>
                     <div class="leader-item">
                         <span class="rank">#3</span>
-                        <span class="name">🚀 Star Searcher</span>
+                        <span class="name">🚀 Pilot Stelar</span>
                         <span class="score">1,420</span>
-                        <span class="status">🏆 Cosmic Explorer</span>
                     </div>
                 </div>
-                
-                <div class="leaderboard-footer">
-                    <p><strong>🎯 Cei mai buni exploratori câștigă invitații la Comet Browser!</strong></p>
-                </div>
-            </div>
-        </div>
-
-        <div class="achievement-modal" id="achievementModal" style="display: none;">
-            <div class="achievement-content">
-                <div class="achievement-header">
-                    <span class="achievement-icon">🎉</span>
-                    <h2>REALIZARE DEBLOCATĂ!</h2>
-                </div>
-                <div class="achievement-badge" id="achievementBadge">
-                    <div class="badge-icon">🌌</div>
-                    <span class="badge-name">Cosmic Explorer</span>
-                </div>
-                <div class="achievement-description" id="achievementDesc">
-                    Felicitări! Ai devenit un adevărat Explorator Cosmic!
-                </div>
-                <div class="achievement-prize" id="achievementPrize" style="display: none;">
-                    <div class="prize-notification">
-                        <h3>🎯 AI CÂȘTIGAT MARELE PREMIU!</h3>
-                        <p><strong>Invitația ta la Comet Browser este pregătită!</strong></p>
-                        <a href="https://dub.sh/gXANUT1" target="_blank" class="claim-btn">🚀 Revendică Invitația</a>
-                    </div>
-                </div>
-                <button class="close-achievement" onclick="closeAchievement()">Continuă Explorarea</button>
             </div>
         </div>
 
         <footer class="game-footer">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>🌌 Comet Quest</h4>
-                    <p>Explorează galaxia cunoașterii și câștigă accesul timpuriu la Comet Browser de la Perplexity.</p>
+                    <h4>🚀 Comet Quest</h4>
+                    <p>Joc interactiv pentru accesul la Comet Browser de la Perplexity. Colectează informații și invită prieteni să exploreze galaxia cunoașterii.</p>
                 </div>
                 <div class="footer-section">
-                    <h4>🔗 Links Utile</h4>
-                    <a href="https://dub.sh/gXANUT1" target="_blank">🎯 Despre Comet Browser</a>
-                    <a href="https://pplx.ai/pricopgeor41608" target="_blank">👤 Profilul Creatorului</a>
-                    <a href="https://github.com/Gzeu/comet-quest-mvp" target="_blank">💻 Codul Sursă</a>
-                </div>
-                <div class="footer-section">
-                    <h4>🏆 Cum să Câștigi</h4>
-                    <p>1. Joacă și colectează puncte</p>
-                    <p>2. Invită 3+ prieteni exploratori</p>
-                    <p>3. Atinge rangul Cosmic Explorer</p>
-                    <p>4. Câștigă invitația la Comet!</p>
+                    <h4>🔗 Link-uri</h4>
+                    <a href="https://dub.sh/gXANUT1" target="_blank">🌌 Comet Browser</a>
+                    <a href="https://pplx.ai/pricopgeor41608" target="_blank">👤 Creator</a>
+                    <a href="https://github.com/Gzeu/comet-quest-mvp" target="_blank">💻 Cod Sursă</a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -170,69 +114,26 @@
 
     <script src="game.js"></script>
     <script src="dub-integration.js"></script>
+    
     <script>
-        // Achievement system
-        function showAchievement(badgeIcon, badgeName, description, isPrize = false) {
-            document.getElementById('achievementBadge').innerHTML = `
-                <div class="badge-icon">${badgeIcon}</div>
-                <span class="badge-name">${badgeName}</span>
-            `;
-            document.getElementById('achievementDesc').textContent = description;
+        // Simplified share function
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const shareText = encodeURIComponent(
+                '🚀 Am primit invitația la Comet Browser! Joacă Comet Quest și colectează informații pentru a primi și tu accesul: https://gzeu.github.io/comet-quest-mvp'
+            );
+            const shareURL = `https://www.linkedin.com/sharing/share-offsite/?url=https://gzeu.github.io/comet-quest-mvp&summary=${shareText}`;
+            window.open(shareURL, 'share-comet', 'width=600,height=600');
             
-            if (isPrize) {
-                document.getElementById('achievementPrize').style.display = 'block';
-            }
-            
-            document.getElementById('achievementModal').style.display = 'flex';
-        }
+            // Update referral count
+            const currentCount = parseInt(document.getElementById('referralCount').textContent);
+            document.getElementById('referralCount').textContent = currentCount + 1;
+            localStorage.setItem('referralCount', currentCount + 1);
+        });
         
-        function closeAchievement() {
-            document.getElementById('achievementModal').style.display = 'none';
-        }
-        
-        // Update UI based on progress
-        function updateGameUI(score, referrals) {
-            // Update qualification status
-            const scoreQual = document.getElementById('scoreQual');
-            const inviteQual = document.getElementById('inviteQual');
-            const prizeStatus = document.getElementById('prizeStatus');
-            
-            scoreQual.textContent = score >= 500 ? '✅' : '⭕';
-            inviteQual.textContent = referrals >= 3 ? '✅' : '⭕';
-            
-            // Show prize if qualified
-            if (score >= 500 && referrals >= 3) {
-                prizeStatus.style.display = 'block';
-                document.getElementById('inviteBtn').style.display = 'none';
-                document.getElementById('shareBtn').style.display = 'inline-block';
-            } else if (score >= 100) {
-                document.getElementById('inviteBtn').style.display = 'inline-block';
-            }
-            
-            // Update mission progress
-            const progress = Math.min((score / 500) * 50 + (referrals / 3) * 50, 100);
-            document.getElementById('missionProgress').style.width = progress + '%';
-            
-            // Update mission text
-            const missionText = document.getElementById('currentMission');
-            if (score >= 500 && referrals >= 3) {
-                missionText.textContent = '🎯 MISIUNE COMPLETĂ! Ai câștigat invitația la Comet Browser!';
-            } else if (referrals >= 3) {
-                missionText.textContent = `Colectează ${500 - score} puncte pentru invitația Comet!`;
-            } else if (score >= 500) {
-                missionText.textContent = `Invită ${3 - referrals} prieteni pentru invitația Comet!`;
-            } else {
-                missionText.textContent = `Colectează ${500 - score} puncte și invită ${3 - referrals} prieteni!`;
-            }
-        }
-        
-        // Initialize UI updates
-        window.addEventListener('load', () => {
-            setInterval(() => {
-                const score = parseInt(document.getElementById('playerScore').textContent || '0');
-                const referrals = parseInt(document.getElementById('referralCount').textContent || '0');
-                updateGameUI(score, referrals);
-            }, 1000);
+        // Load saved referral count
+        window.addEventListener('load', function() {
+            const savedCount = localStorage.getItem('referralCount') || '0';
+            document.getElementById('referralCount').textContent = savedCount;
         });
     </script>
 </body>
