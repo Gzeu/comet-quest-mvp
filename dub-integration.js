@@ -1,9 +1,9 @@
 // Dub Analytics Integration for Comet Quest MVP
 class DubIntegration {
     constructor() {
-        this.dubAPIKey = 'dub_BB6x9L0DYiHFdJs8ggIRELEt'; // Real Dub API key
+        this.dubAPIKey = 'dub_i9qAEcHQuuKKBdEPRrVyTamx'; // Updated API key
         this.projectSlug = 'comet-quest';
-        this.baseURL = 'https://gzeu.github.io/comet-quest-mvp'; // Fixed base URL
+        this.baseURL = 'https://gzeu.github.io/comet-quest-mvp';
         this.referralCount = parseInt(localStorage.getItem('referralCount') || '0');
         
         this.init();
