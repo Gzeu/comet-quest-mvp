@@ -1,7 +1,7 @@
 /**
  * 🤖 Enhanced Groq AI Assistant pentru Comet Quest MVP
  * FIXED: Se deschide întotdeauna, User Setup method (cea mai practică)
- * Auto-inițializat cu UI functional indiferent de API key
+ * NEW: Quick Actions redirectează către invitația Comet Browser
  */
 
 class GroqAIAssistant {
@@ -24,11 +24,85 @@ class GroqAIAssistant {
         this.initializeInterface();
         this.loadSettings();
         this.setupGameIntegration();
+        this.setupInviteRedirects(); // NEW: Setup redirect logic
         
         // Auto-încarcă API key dacă există
         this.loadSavedAPIKey();
         
-        console.log('✅ AI Assistant initialized - UI ready');
+        console.log('✅ AI Assistant initialized - UI ready with invite redirects');
+    }
+    
+    /**
+     * NEW: Setup redirect logic pentru Quick Actions către invitație
+     */
+    setupInviteRedirects() {
+        // Event delegation pentru toate Quick Actions cu redirect
+        document.addEventListener('click', (ev) => {
+            const target = ev.target.closest('[data-redirect="invite"]');
+            if (!target) return;
+            
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.goToInvitation(ev);
+        });
+        
+        console.log('✅ Invite redirect handlers setup');
+    }
+    
+    /**
+     * NEW: Redirect către pagina/secțiunea de invitație
+     */
+    goToInvitation(e) {
+        if (e) { 
+            e.preventDefault(); 
+            e.stopPropagation(); 
+        }
+
+        // Închide panoul AI dacă este deschis
+        try {
+            if (this.closePanel) {
+                this.closePanel();
+            }
+        } catch (_) {}
+
+        // 1) Încearcă scroll la secțiunea de invitație locală
+        const section = document.querySelector('.hero-section, .ai-comet-showcase, .ultimate-cta');
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Highlight subtil
+            section.classList.add('pulse-highlight');
+            setTimeout(() => section.classList.remove('pulse-highlight'), 1800);
+            
+            // Update URL cu smooth transition
+            setTimeout(() => {
+                history.replaceState(null, '', '#invitation');
+            }, 500);
+            
+            // Track action
+            if (window.enhancedTracking) {
+                window.enhancedTracking.trackInvitation('quick-action');
+            }
+            
+            // Show notification
+            this.showNotification('🎯 Scroll la secțiunea de invitație Comet Browser!', 'info');
+            return;
+        }
+
+        // 2) Fallback: folosește URL-ul din butonul principal de invitație
+        const inviteBtn = document.querySelector('.btn-hero-primary, .btn-ultimate-comet, [href*="dub.sh/gXANUT1"]');
+        const url = window.COMET_INVITE_URL 
+            || inviteBtn?.getAttribute('href') 
+            || 'https://dub.sh/gXANUT1';
+
+        // Track redirect
+        if (window.enhancedTracking) {
+            window.enhancedTracking.trackInvitation('quick-action-redirect');
+        }
+
+        // Open in new tab pentru external links
+        window.open(url, '_blank');
+        this.showNotification('🚀 Deschid Comet Browser invitation...', 'success');
     }
     
     /**
@@ -83,7 +157,7 @@ class GroqAIAssistant {
     }
     
     /**
-     * Crează interfața AI cu design modern și funcții avansate
+     * Creează interfața AI cu design modern și funcții avansate
      */
     createAIInterface() {
         // Verifică dacă interfața există deja
@@ -110,17 +184,17 @@ class GroqAIAssistant {
                 <div class="ai-btn-glow"></div>
             </button>
             
-            <!-- Quick AI Actions Floating -->
+            <!-- Quick AI Actions Floating - NOW WITH REDIRECTS -->
             <div id="ai-quick-actions" class="ai-quick-actions" style="display: none;">
-                <div class="quick-action-item" data-action="gaming-tips">
+                <div class="quick-action-item" data-action="gaming-tips" data-redirect="invite">
                     <span class="qa-icon">🎮</span>
                     <span class="qa-text">Gaming Tips</span>
                 </div>
-                <div class="quick-action-item" data-action="comet-info">
+                <div class="quick-action-item" data-action="comet-info" data-redirect="invite">
                     <span class="qa-icon">🚀</span>
                     <span class="qa-text">Comet Browser</span>
                 </div>
-                <div class="quick-action-item" data-action="performance">
+                <div class="quick-action-item" data-action="performance" data-redirect="invite">
                     <span class="qa-icon">📊</span>
                     <span class="qa-text">Performance</span>
                 </div>
@@ -418,7 +492,7 @@ class GroqAIAssistant {
         `;
         
         document.body.appendChild(aiContainer);
-        console.log('✅ AI Interface created');
+        console.log('✅ AI Interface created with redirect actions');
     }
     
     /**
@@ -433,13 +507,7 @@ class GroqAIAssistant {
             });
         }
         
-        // Quick Actions
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('.quick-action-item')) {
-                const action = e.target.closest('.quick-action-item').dataset.action;
-                this.handleQuickAction(action);
-            }
-        });
+        // REMOVED: Quick Actions handler - now handled by setupInviteRedirects()
         
         // Panel Controls
         const closeBtn = document.getElementById('ai-close-btn');
@@ -596,19 +664,19 @@ class GroqAIAssistant {
                 id: 'gaming-tips',
                 icon: '🎮',
                 text: 'Gaming Tips',
-                prompt: 'Dă-mi 3 sfaturi pentru a îmbunătăți performanța în joc'
+                redirect: true // NEW: Mark for redirect
             },
             {
                 id: 'comet-info', 
                 icon: '🚀',
                 text: 'Comet Browser',
-                prompt: 'Explică-mi principalele avantaje ale Comet Browser'
+                redirect: true // NEW: Mark for redirect
             },
             {
                 id: 'performance',
                 icon: '📊', 
                 text: 'Performance',
-                prompt: 'Analizează performanța mea actuală și sugerează îmbunătățiri'
+                redirect: true // NEW: Mark for redirect
             }
         ];
     }
@@ -632,8 +700,8 @@ class GroqAIAssistant {
             panel.classList.add('ai-panel-open');
             btn.classList.add('ai-btn-active');
             
-            // Show quick actions dacă AI e activ
-            if (this.isActive && quickActions) {
+            // Show quick actions - NEW: cu redirect către invitație
+            if (quickActions) {
                 setTimeout(() => {
                     quickActions.style.display = 'flex';
                     setTimeout(() => quickActions.classList.add('qa-visible'), 50);
@@ -687,24 +755,6 @@ class GroqAIAssistant {
             const isMinimized = panel.classList.contains('ai-panel-minimized');
             const btn = document.getElementById('ai-minimize-btn');
             if (btn) btn.textContent = isMinimized ? '➕' : '➖';
-        }
-    }
-    
-    /**
-     * Handle quick actions
-     */
-    handleQuickAction(actionId) {
-        const action = this.quickActions.find(a => a.id === actionId);
-        if (action) {
-            this.togglePanel();
-            setTimeout(() => {
-                const input = document.getElementById('ai-input');
-                if (input) {
-                    input.value = action.prompt;
-                    this.toggleSendButton();
-                    input.focus();
-                }
-            }, 400);
         }
     }
     
@@ -1417,7 +1467,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             
-            console.log('✅ AI Assistant fully initialized and ready');
+            console.log('✅ AI Assistant fully initialized with invite redirects');
         } catch (error) {
             console.error('❌ AI Assistant initialization failed:', error);
             
@@ -1428,6 +1478,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     console.log('AI Assistant not available');
                 },
                 sendMessage() {
+                    console.log('AI Assistant not available');
+                },
+                closePanel() {
                     console.log('AI Assistant not available');
                 }
             };
