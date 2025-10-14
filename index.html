@@ -228,19 +228,18 @@
             </div>
         </section>
 
-        <!-- Interactive Game Section Enhanced -->
+        <!-- Interactive Game Section OPTIMIZED -->
         <section class="game-section" id="gameSection">
             <div class="game-header-enhanced">
-                <h2 class="section-title">🎮 Misiunea Spațială + AI Guidance</h2>
+                <h2 class="section-title">🎮 Misiunea Spațială + AI</h2>
                 <p class="section-description">
-                    Navighează prin <strong>5 sectoare spațiale</strong> cu ajutorul asistentului AI! 
-                    Colectează ☄️ <strong>comete energetice</strong>, elimină 🪨 <strong>asteroizi periculoși</strong> 
-                    și primește sfaturi personalizate de la AI în timp real.
+                    Navighază prin <strong>5 sectoare cosmice</strong> și primește sfaturi de la asistentul AI!
                 </p>
             </div>
             
             <div class="game-container-enhanced">
                 <div class="game-dashboard">
+                    <!-- Dashboard Stats OPTIMIZED - Elimină AI Queries -->
                     <div class="dashboard-stats">
                         <div class="stat-card">
                             <div class="stat-icon">⭐</div>
@@ -266,10 +265,10 @@
                             </div>
                         </div>
                         
-                        <div class="stat-card stat-card-wide">
+                        <div class="stat-card stat-card-health">
                             <div class="stat-icon">🛡️</div>
                             <div class="stat-content">
-                                <span class="stat-label">Sănătate Navă</span>
+                                <span class="stat-label">Sănătate</span>
                                 <div class="health-indicator">
                                     <div class="health-bar-enhanced">
                                         <div class="health-fill-enhanced" id="healthFill" style="width: 100%"></div>
@@ -277,14 +276,6 @@
                                     </div>
                                     <span class="health-percentage" id="healthPercentage">100%</span>
                                 </div>
-                            </div>
-                        </div>
-                        
-                        <div class="stat-card">
-                            <div class="stat-icon">🤖</div>
-                            <div class="stat-content">
-                                <span class="stat-label">AI Queries</span>
-                                <span class="stat-value" id="aiQueryCount">0</span>
                             </div>
                         </div>
                     </div>
@@ -328,7 +319,7 @@
                                         🚀 Nouă Misiune
                                     </button>
                                     <button id="shareResultBtn" class="btn-overlay-secondary">
-                                        📱 Share + AI Review
+                                        📱 Partajează Rezultatul
                                     </button>
                                     <button id="askAiTipsBtn" class="btn-overlay-ai">
                                         🤖 Sfaturi AI
@@ -341,12 +332,12 @@
                             <div class="overlay-content-enhanced">
                                 <div class="overlay-header">
                                     <div class="overlay-icon">⏸️</div>
-                                    <h2>Misiune Întreruptă</h2>
+                                    <h2>Pauza Misiunii</h2>
                                 </div>
                                 
                                 <div class="mission-stats">
                                     <div class="stat-row">
-                                        <span class="stat-name">Sector Curent:</span>
+                                        <span class="stat-name">Sector:</span>
                                         <span class="stat-number" id="pauseLevel">1</span>
                                     </div>
                                     <div class="stat-row">
@@ -372,56 +363,20 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Enhanced Controls Guide -->
-                        <div class="controls-guide-enhanced">
-                            <div class="guide-section">
-                                <h5>🎮 Controluri Joc:</h5>
-                                <div class="controls-list">
-                                    <kbd>🖱️ Mouse</kbd> <span>Mișcare + Foc</span>
-                                    <kbd>WASD</kbd> <span>Alternativ</span>
-                                    <kbd>P</kbd> <span>Pauză</span>
-                                </div>
-                            </div>
-                            <div class="guide-section">
-                                <h5>🤖 AI Assistant:</h5>
-                                <div class="ai-guide-list">
-                                    <span class="ai-tip">Clic pe butonul AI din colț</span>
-                                    <span class="ai-tip">Ia ajutor și sfaturi personalizate</span>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                     
                     <div class="game-controls-enhanced">
                         <button id="playBtn" class="btn-game-start-ai">
-                            🚀 Lansează Misiunea cu AI Support
+                            🚀 Start Misiunea
                             <span class="btn-pulse-ai"></span>
                         </button>
                         
-                        <div class="mission-briefing-enhanced">
-                            <div class="briefing-header">
-                                <span class="briefing-icon">📋</span>
-                                <h4>Briefing Misiune AI-Enhanced:</h4>
-                            </div>
+                        <!-- Mission Brief SIMPLIFICAT -->
+                        <div class="mission-briefing-simple">
                             <p>
-                                Navighează prin <strong>5 sectoare cosmice</strong> cu dificultate crescândă. 
-                                Asistentul AI Groq îți oferă <strong>sfaturi strategice</strong>, 
-                                explicații despre <strong>Comet Browser</strong> și <strong>ghidaj personalizat</strong> 
-                                pentru a maximiza experiența ta!
+                                Navighază cu <strong>mouse-ul</strong>, colectează ☄️ <strong>comete</strong>, evită 🪨 <strong>asteroizi</strong>. 
+                                Apasă <strong>P</strong> pentru pauză. Asistentul AI te poate ajuta cu strategii!
                             </p>
-                            
-                            <div class="ai-features-list">
-                                <div class="ai-feature">
-                                    🧠 <strong>Context-Aware:</strong> Înțelege situația din joc
-                                </div>
-                                <div class="ai-feature">
-                                    📚 <strong>Knowledge Base:</strong> Expertiză completă Comet Browser
-                                </div>
-                                <div class="ai-feature">
-                                    ⚡ <strong>Real-time:</strong> Răspunsuri rapide și relevante
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -646,7 +601,6 @@
             constructor() {
                 this.shares = parseInt(localStorage.getItem('shareCount') || '0');
                 this.visits = parseInt(localStorage.getItem('visitCount') || '0');
-                this.aiQueries = parseInt(localStorage.getItem('aiQueryCount') || '0');
                 this.invitations = parseInt(localStorage.getItem('invitationClicks') || '0');
                 
                 this.incrementVisit();
@@ -656,12 +610,6 @@
             incrementVisit() {
                 this.visits++;
                 localStorage.setItem('visitCount', this.visits.toString());
-            }
-            
-            trackAIQuery() {
-                this.aiQueries++;
-                localStorage.setItem('aiQueryCount', this.aiQueries.toString());
-                this.updateUI();
             }
             
             trackShare(platform = 'linkedin', gameScore = null, hasAI = false) {
@@ -686,17 +634,17 @@
                     ultimate: '🎆 Acces Ultimate la tehnologia viitorului...',
                     footer: '🔗 Deschid Comet Browser invitation...',
                     general: '🌟 Redirecționare către acces premium...',
-                    'quick-action': '🎯 Scroll la secțiunea de invitație Comet Browser!'
+                    'quick-action-direct': '🚀 Deschid Comet Browser invitation...'
                 };
                 
                 this.showNotification(messages[source] || messages.general, 'info');
             }
             
             updateUI() {
-                // Update all counters
+                // Update counters pentru elemente care există
                 const elements = {
-                    'shareCount': this.shares,
-                    'aiQueryCount': this.aiQueries
+                    'shareCount': this.shares
+                    // Eliminat: 'aiQueryCount' (nu mai există în UI)
                 };
                 
                 Object.entries(elements).forEach(([id, value]) => {
@@ -915,7 +863,7 @@
             }
         });
         
-        // Enhanced Game Integration
+        // Enhanced Game Integration - FĂRĂ AI Queries tracking
         function updateEnhancedStats(gameState) {
             if (gameState) {
                 document.getElementById('currentLevel').textContent = `${gameState.level || 1}/5`;
@@ -987,28 +935,9 @@
 
         // Enhanced LinkedIn Sharing cu AI context
         function createEnhancedLinkedInPost(gameScore = null, hasAI = false) {
-            const aiSection = hasAI ? `\n
-🤖 BONUS: Am testat și asistentul AI integrat cu Groq!
-→ Răspunsuri inteligente în română fluentă
-→ Context avansat despre tehnologii AI
-→ Sfaturi personalizate pentru gaming și productivitate
-→ 1000+ queries gratuite pe zi` : '';
+            const aiSection = hasAI ? `\n\n🤖 BONUS: Am testat și asistentul AI integrat cu Groq!\n→ Răspunsuri inteligente în română fluentă\n→ Context avansat despre tehnologii AI\n→ Sfaturi personalizate pentru gaming și productivitate\n→ 1000+ queries gratuite pe zi` : '';
             
-            const basePost = `🚀 EXPERIENȚĂ AI EXTRAORDINARĂ: Comet Quest + AI Assistant
-
-Am descoperit o combinatie fasciantă între gaming interactiv și tehnologie AI de varf care demonstrează viitorul browserelor!
-
-✨ Ce oferă această experiență unică:
-→ 5 nivele spațiale provocatoare cu gameplay fluid
-→ Acces exclusiv la Comet Browser (Perplexity AI)
-→ Design premium cu animații și efecte avansate
-→ Demonstrație live a capabilităților AI moderne${aiSection}
-
-${gameScore ? `🎯 Rezultatul meu: ${gameScore.toLocaleString()} puncte în sectorul ${gameScore.level || 1}!\n` : ''}🎮 Aceasta este mult mai mult decât un simplu joc - este o fereastră către viitorul interacțiunii cu tehnologia AI.
-
-Comet Browser nu este doar un browser - este o platformă care redefinește modul în care căutăm, procesăm și interacționăm cu informația în era AI.
-
-#CometQuest #PerplexityAI #GroqAI #Innovation #AIBrowser #GameDev #TechDemo #ArtificialIntelligence #UserExperience #AIIntegration`;
+            const basePost = `🚀 EXPERIENȚĂ AI EXTRAORDINARĂ: Comet Quest + AI Assistant\n\nAm descoperit o combinatie fasciantă între gaming interactiv și tehnologie AI de varf care demonstrează viitorul browserelor!\n\n✨ Ce oferă această experiență unică:\n→ 5 nivele spațiale provocatoare cu gameplay fluid\n→ Acces exclusiv la Comet Browser (Perplexity AI)\n→ Design premium cu animații și efecte avansate\n→ Demonstrație live a capabilităților AI moderne${aiSection}\n\n${gameScore ? `🎯 Rezultatul meu: ${gameScore.toLocaleString()} puncte în sectorul ${gameState.level || 1}!\n` : ''}🎮 Aceasta este mult mai mult decât un simplu joc - este o fereastră către viitorul interacțiunii cu tehnologia AI.\n\nComet Browser nu este doar un browser - este o platformă care redefinește modul în care căutăm, procesăm și interacționăm cu informația în era AI.\n\n#CometQuest #PerplexityAI #GroqAI #Innovation #AIBrowser #GameDev #TechDemo #ArtificialIntelligence #UserExperience #AIIntegration`;
             
             return encodeURIComponent(basePost);
         }
@@ -1032,11 +961,6 @@ Comet Browser nu este doar un browser - este o platformă care redefinește modu
         }
         
         // Enhanced sharing events
-        document.getElementById('shareExperienceBtn')?.addEventListener('click', () => {
-            const hasAI = window.groqAssistant?.isActive;
-            shareToLinkedIn(null, hasAI);
-        });
-        
         document.getElementById('shareResultBtn')?.addEventListener('click', () => {
             const gameState = window.cometGame || { score: 0, level: 1 };
             const hasAI = window.groqAssistant?.isActive;
@@ -1056,27 +980,8 @@ Comet Browser nu este doar un browser - este o platformă care redefinește modu
             });
         });
         
-        // Initialize app enhanced
+        // Initialize app enhanced - FĂRĂ AI query tracking
         document.addEventListener('DOMContentLoaded', function() {
-            // Hide enhanced controls guide after delay
-            setTimeout(() => {
-                const guide = document.querySelector('.controls-guide-enhanced');
-                if (guide) {
-                    guide.style.opacity = '0.8';
-                    setTimeout(() => guide.style.display = 'none', 18000);
-                }
-            }, 15000);
-            
-            // Setup AI query tracking
-            if (window.groqAssistant) {
-                const originalSendMessage = window.groqAssistant.sendMessage;
-                window.groqAssistant.sendMessage = function() {
-                    const result = originalSendMessage.call(this);
-                    window.enhancedTracking?.trackAIQuery();
-                    return result;
-                };
-            }
-            
             // Game state integration
             if (window.cometGame) {
                 const originalUpdate = window.cometGame.update;
